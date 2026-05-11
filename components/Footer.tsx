@@ -138,7 +138,7 @@ export default function Footer() {
                             <div className="space-y-2 border-b-[2px] border-[#0a0a0a] pb-6">
                                 <p className="opacity-60 text-[10px] uppercase tracking-widest font-ibmplexmonomedium font-bold text-[#ff8c00]">Phone</p>
                                 <Link href="tel:+91 9980936762" className="text-base md:text-lg underline underline-offset-4 decoration-[#0a0a0a] decoration-[2px] hover:opacity-70 transition-all font-bold text-[#0a0a0a]">
-                                    +91 9876 543 210
+                                    +91 9980 936 762
                                 </Link>
                             </div>
 
