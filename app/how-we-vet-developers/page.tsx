@@ -5,7 +5,6 @@ import FastProcessSteps from "@/app/how-we-vet-developers/components/FastProcess
 import TopVettedDevelopers from "@/app/how-we-vet-developers/components/TopVettedDevelopers";
 import TechInterviewsTimeline from "@/app/how-we-vet-developers/components/TechInterviewsTimeline";
 import TooStrict from "@/app/how-we-vet-developers/components/TooStrict";
-import MeetTheTeam from "@/app/how-we-vet-developers/components/MeetTheTeam";
 import WhyChooseUs from "@/app/how-we-vet-developers/components/WhyChooseUs";
 import Testimonials from "@/app/how-we-vet-developers/components/Testimonials";
 import VettingCTA from "@/app/how-we-vet-developers/components/VettingCTA";
@@ -80,8 +79,6 @@ export default function VettingProcessPage() {
                 <TechInterviewsTimeline />
                 <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
                 <TooStrict />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
-                <MeetTheTeam />
                 <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
                 <WhyChooseUs />
                 <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>

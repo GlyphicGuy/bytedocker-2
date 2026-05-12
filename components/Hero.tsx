@@ -59,12 +59,12 @@ export default function Hero() {
 
                 {/* Main Heading */}
                 <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-[#0a0a0a] leading-[1.2] md:leading-[1.15] mb-8 max-w-4xl font-family:var(--font-grotesk) uppercase">
-                    Pre-Vetted.<br />Remote.<br />Ready to Ship.
+                    Elite Engineers<br />Just Engineers<br /> who get it.
                 </h1>
 
                 {/* Subheading */}
                 <p className="text-lg md:text-xl text-[#4a4a4a] leading-relaxed max-w-2xl mb-12 md:mb-16 font-dmsans">
-                    Hire top 1% Indian developers matched to your startup within 18 hours. No hiring chaos. No long interviews. No guesswork.
+                    Hire top 1% Senior developers matched to your company immediately. No hiring chaos. No long interviews. No guesswork. No babysitting.
                 </p>
 
                 {/* CTA Buttons - Enhanced with more pop */}
@@ -90,7 +90,7 @@ export default function Hero() {
                     <div className="p-8 md:p-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-[#0a0a0a] relative group hover:bg-[#f5f0e8] hover:bg-opacity-50 transition-all">
                         <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#ff8c00] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         <p className="text-xs font-ibmplexmonomedium text-[#ff8c00] uppercase tracking-widest font-black mb-3">Turnaround</p>
-                        <p className="text-3xl md:text-4xl font-black text-[#0a0a0a]">18h</p>
+                        <p className="text-3xl md:text-4xl font-black text-[#0a0a0a]"> &lt; 18h</p>
                     </div>
                     <div className="p-8 md:p-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-[#0a0a0a] relative group hover:bg-[#f5f0e8] hover:bg-opacity-50 transition-all">
                         <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#ff8c00] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
