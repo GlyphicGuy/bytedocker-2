@@ -237,6 +237,17 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
+
+            <Link href="/our-theory">
+              <button className="relative border-[3px] border-[#0a0a0a] bg-[#ff8c00] text-[#0a0a0a] text-[11px] font-black px-6 py-2.5 rounded-none uppercase tracking-widest transition-all duration-300 shadow-neo-sm hover:shadow-neo-lg active:translate-y-0.5 group hover:bg-[#ff8c00] before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10">
+                <span className="relative z-10 flex items-center gap-2">
+                  Our Theory
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:rotate-12">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </button>
+            </Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -276,6 +287,7 @@ export default function Navbar() {
             <div className="flex flex-col gap-6">
               <Link onClick={() => setIsMobileMenuOpen(false)} href="/for-developers" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">For Developers</Link>
               <Link onClick={() => setIsMobileMenuOpen(false)} href="/about-us" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">About Us</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/our-theory" className="text-2xl font-bold text-[#ff8c00] font-family:var(--font-grotesk) uppercase flex items-center gap-2">Our Theory <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg></Link>
               <Link onClick={() => setIsMobileMenuOpen(false)} href="/case-studies" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">Case Studies</Link>
             </div>
           </div>

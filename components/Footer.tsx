@@ -53,7 +53,8 @@ export default function Footer() {
                                 { id: "05", name: "Hire Now", href: "/hire" },
                                 { id: "06", name: "FAQ for Companies", href: "/faq-for-companies" },
                                 { id: "07", name: "Testimonials", href: "/testimonials" },
-                                { id: "08", name: "About Us", href: "/about-us" }
+                                { id: "08", name: "About Us", href: "/about-us" },
+                                { id: "09", name: "Our Theory", href: "/our-theory" }
                             ].map((link) => (
                                 <Link
                                     key={link.id}
