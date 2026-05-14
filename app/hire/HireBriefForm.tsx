@@ -152,11 +152,12 @@ export default function HireBriefForm() {
                         />
                     </div>
                     <div>
-                        <label className="text-xs font-ibmplexmonomedium text-black uppercase tracking-widest block mb-2">Timeline</label>
+                        <label className="text-xs font-ibmplexmonomedium text-black uppercase tracking-widest block mb-2">Timeline *</label>
                         <select
                             name="timeline"
                             className="w-full border-[3px] border-black px-4 py-3 text-black font-dmsans text-base focus:outline-none focus:ring-2 focus:ring-black/60 transition-colors bg-white"
                             value={formData.timeline}
+                            required
                             onChange={(e) => setFormData((prev) => ({ ...prev, timeline: e.target.value }))}
                         >
                             <option value="asap">As soon as possible</option>

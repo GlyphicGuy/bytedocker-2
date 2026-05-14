@@ -124,13 +124,14 @@ export default function ApplicationForm() {
                 {/* Phone */}
                 <div className="p-6 border-b-[4px] border-r-0 lg:border-r-[4px] border-black bg-white">
                     <label className="block text-sm font-semibold text-black mb-2">
-                        Phone Number
+                        Phone Number *
                     </label>
                     <input
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
+                        required
                         className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
                         placeholder="Your phone"
                     />
@@ -174,13 +175,14 @@ export default function ApplicationForm() {
                 {/* Portfolio */}
                 <div className="p-6 border-b-[4px] border-black bg-white">
                     <label className="block text-sm font-semibold text-black mb-2">
-                        Portfolio Link
+                        Portfolio Link *
                     </label>
                     <input
                         type="url"
                         name="portfolio"
                         value={formData.portfolio}
                         onChange={handleChange}
+                        required
                         className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
                         placeholder="https://yourportfolio.com"
                     />
@@ -189,13 +191,14 @@ export default function ApplicationForm() {
                 {/* LinkedIn */}
                 <div className="p-6 border-b-[4px] border-r-0 lg:border-r-[4px] border-black bg-white">
                     <label className="block text-sm font-semibold text-black mb-2">
-                        LinkedIn Profile
+                        LinkedIn Profile *
                     </label>
                     <input
                         type="url"
                         name="linkedin"
                         value={formData.linkedin}
                         onChange={handleChange}
+                        required
                         className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
                         placeholder="https://linkedin.com/in/yourprofile"
                     />
@@ -204,12 +207,13 @@ export default function ApplicationForm() {
                 {/* Message */}
                 <div className="p-6 border-b-[4px] border-black bg-white">
                     <label className="block text-sm font-semibold text-black mb-2">
-                        Additional Message
+                        Additional Message *
                     </label>
                     <textarea
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
+                        required
                         rows={4}
                         className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition resize-none"
                         placeholder="Tell us why you're interested..."
