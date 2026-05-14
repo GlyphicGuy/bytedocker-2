@@ -59,7 +59,7 @@ export default function Hero() {
 
                 {/* Main Heading */}
                 <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-[#0a0a0a] leading-[1.2] md:leading-[1.15] mb-8 max-w-4xl font-family:var(--font-grotesk) uppercase">
-                    Elite Engineers<br />Just Engineers<br /> who get it.
+                    Elite Engineers<br />For High velocity<br /> Companies.
                 </h1>
 
                 {/* Subheading */}
