@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import OurMission from "./components/OurMission";
 import CompanyStats from "./components/CompanyStats";
-import MeetTheTeam from "./components/MeetTheTeam";
 import AboutCTA from "./components/AboutCTA";
 
 export const metadata = {
@@ -66,8 +65,6 @@ export default function AboutUsPage() {
                 <OurMission />
 
                 <CompanyStats />
-
-                <MeetTheTeam />
 
                 <AboutCTA />
 
