@@ -61,13 +61,13 @@ export default function Comparisons() {
     }, []);
 
     return (
-        <section ref={containerRef} id="how-it-works" className="relative bg-[#f5f0e8]">
+        <section ref={containerRef} id="how-it-works" className="relative bg-background">
             <div className="flex flex-col">
                 {steps.map((step, idx) => (
                     <div
                         key={idx}
                         ref={(el) => { cardsRef.current[idx] = el; }}
-                        className="h-dvh w-full relative flex items-center justify-center overflow-hidden border-b-[3px] border-[#0a0a0a] bg-[#f5f0e8]"
+                        className="h-dvh w-full relative flex items-center justify-center overflow-hidden border-b-[3px] border-[#0a0a0a] bg-background"
                         style={{ zIndex: idx + 1 }}
                     >
                         {/* Technical Stroke Background (Dots Pattern) */}
@@ -94,7 +94,7 @@ export default function Comparisons() {
                             <div className="grid grid-cols-12 gap-4 md:gap-8 items-center">
                                 {/* Large Number Accent - Solid Color */}
                                 <div className="col-span-12 lg:col-span-4 flex justify-center lg:justify-start">
-                                    <span className="text-[10rem] sm:text-[15rem] md:text-[20rem] font-bold text-[#ff8c00] leading-none block select-none font-family:var(--font-grotesk)">
+                                    <span className="text-[10rem] sm:text-[15rem] md:text-[20rem] font-bold text-accent-orange leading-none block select-none font-family:var(--font-grotesk)">
                                         {step.id}
                                     </span>
                                 </div>
@@ -103,16 +103,16 @@ export default function Comparisons() {
                                 <div className="col-span-12 lg:col-span-8 space-y-6 md:space-y-8 text-center lg:text-left -mt-8 md:mt-0">
                                     <div className="inline-flex items-center gap-4">
                                         <div className="hidden md:block w-12 h-[3px] bg-[#0a0a0a]"></div>
-                                        <span className="text-[9px] md:text-xs font-ibmplexmonomedium uppercase tracking-[0.3em] text-[#4a4a4a]">
+                                        <span className="text-[9px] md:text-xs font-ibmplexmonomedium uppercase tracking-[0.3em] text-muted-foreground">
                                             {step.subtitle}
                                         </span>
                                     </div>
 
-                                    <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) leading-[1.1] tracking-tight px-4 md:px-0 uppercase">
+                                    <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-foreground font-family:var(--font-grotesk) leading-[1.1] tracking-tight px-4 md:px-0 uppercase">
                                         {step.title}
                                     </h2>
 
-                                    <p className="text-sm md:text-xl text-[#4a4a4a] max-w-xl mx-auto lg:mx-0 font-dmsans leading-relaxed px-4 md:px-0">
+                                    <p className="text-sm md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 font-dmsans leading-relaxed px-4 md:px-0">
                                         {step.description}
                                     </p>
 
@@ -132,7 +132,7 @@ export default function Comparisons() {
                         </div>
 
                         {/* Technical Labels (Vertical) */}
-                        <div className="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 hidden xl:flex flex-col gap-24 text-[10px] font-ibmplexmonomedium text-[#4a4a4a] uppercase tracking-[0.5em] rotate-180 [writing-mode:vertical-lr]">
+                        <div className="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 hidden xl:flex flex-col gap-24 text-[10px] font-ibmplexmonomedium text-muted-foreground uppercase tracking-[0.5em] rotate-180 [writing-mode:vertical-lr]">
                             <span>Infrastructure Layer // {step.id}</span>
                             <span>Deployment Logic // 04-2026</span>
                         </div>

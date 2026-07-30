@@ -39,14 +39,14 @@ export default function HowWeApplyIt() {
     ];
 
     return (
-        <section className="bg-[#f5f0e8] py-20 px-6 font-dmsans">
+        <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
                 <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] mb-4 tracking-tight uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight uppercase">
                         How We Implement the Theory
                     </h2>
-                    <p className="text-[#4a4a4a] text-lg max-w-2xl font-dmsans">
-                        We don't just hire developers. We deploy <span className="font-black text-[#0a0a0a]">Poka-Yoke Engineers</span> through a rigorous, multi-stage assessment.
+                    <p className="text-muted-foreground text-lg max-w-2xl font-dmsans">
+                        We don't just hire developers. We deploy <span className="font-black text-foreground">Poka-Yoke Engineers</span> through a rigorous, multi-stage assessment.
                     </p>
                 </div>
 
@@ -58,21 +58,21 @@ export default function HowWeApplyIt() {
                         >
                             <div className="flex flex-col md:flex-row">
                                 {/* Number on left */}
-                                <div className="bg-[#ff8c00] border-r-[3px] border-b-[3px] md:border-b-0 border-[#0a0a0a] px-8 py-8 md:px-12 md:py-12 flex items-center justify-center flex-shrink-0">
-                                    <span className="text-6xl font-black text-[#0a0a0a] font-dmsans">
+                                <div className="bg-accent-orange border-r-[3px] border-b-[3px] md:border-b-0 border-[#0a0a0a] px-8 py-8 md:px-12 md:py-12 flex items-center justify-center flex-shrink-0">
+                                    <span className="text-6xl font-black text-foreground font-dmsans">
                                         {assessment.number}
                                     </span>
                                 </div>
 
                                 {/* Content */}
                                 <div className="p-8 md:p-10 flex-1">
-                                    <h3 className="text-2xl md:text-3xl font-black text-[#0a0a0a] mb-2 font-dmsans">
+                                    <h3 className="text-2xl md:text-3xl font-black text-foreground mb-2 font-dmsans">
                                         {assessment.title}
                                     </h3>
-                                    <p className="text-[#ff8c00] font-ibmplexmonomedium text-xs uppercase tracking-widest font-black mb-4">
+                                    <p className="text-accent-orange font-ibmplexmonomedium text-xs uppercase tracking-widest font-black mb-4">
                                         {assessment.subtitle}
                                     </p>
-                                    <p className="text-[#4a4a4a] leading-relaxed mb-6 font-dmsans">
+                                    <p className="text-muted-foreground leading-relaxed mb-6 font-dmsans">
                                         {assessment.description}
                                     </p>
 
@@ -80,8 +80,8 @@ export default function HowWeApplyIt() {
                                     <div className="grid grid-cols-2 gap-3">
                                         {assessment.details.map((detail, i) => (
                                             <div key={i} className="flex items-start gap-2">
-                                                <span className="text-[#ff8c00] font-black flex-shrink-0">→</span>
-                                                <p className="text-sm text-[#4a4a4a] font-dmsans">{detail}</p>
+                                                <span className="text-accent-orange font-black flex-shrink-0">→</span>
+                                                <p className="text-sm text-muted-foreground font-dmsans">{detail}</p>
                                             </div>
                                         ))}
                                     </div>

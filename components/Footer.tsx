@@ -3,179 +3,172 @@
 import Link from "next/link";
 
 export default function Footer() {
+    const openScheduler = () => {
+        if (typeof window !== "undefined" && (window as any).Calendly) {
+            (window as any).Calendly.showPopupWidget("https://calendly.com/elbroody3-14/20min");
+        }
+    };
+
     return (
-        <footer className="w-full min-h-fit md:min-h-screen bg-[#f5f0e8] text-[#0a0a0a] flex flex-col pt-16 md:pt-24 px-6 md:px-12 pb-12 overflow-hidden selection:bg-[#0a0a0a] selection:text-[#f5f0e8] border-t-[4px] border-[#0a0a0a] relative">
-            {/* Decorative animated background elements */}
-            <div className="absolute inset-0 pointer-events-none">
-                {/* Corner accents */}
-                <div className="absolute top-8 left-8 w-16 h-16 border-l-[3px] border-t-[3px] border-dashed border-[#ff8c00] opacity-30 animate-rotate-slow"></div>
-                <div className="absolute bottom-8 right-8 w-16 h-16 border-r-[3px] border-b-[3px] border-dashed border-[#ff8c00] opacity-30 animate-rotate-slow" style={{ animationDirection: "reverse" }}></div>
+        <footer 
+            className="w-full text-foreground flex flex-col pt-12 md:pt-16 px-6 md:px-12 pb-12 overflow-hidden selection:bg-[#0a0a0a] selection:text-[#f5f0e8] relative"
+            style={{
+                background: "linear-gradient(to bottom, transparent 0%, var(--background) 70%)"
+            }}
+        >
 
-                {/* Floating decorative dots */}
-                <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-[#ff8c00] rounded-full opacity-40 animate-pulse-gentle"></div>
-                <div className="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-[#ff8c00] rounded-full opacity-30 animate-pulse-gentle" style={{ animationDelay: "0.5s" }}></div>
-            </div>
 
-            {/* Top Brand Section */}
-            <div className="relative mb-6 md:mb-8 flex flex-col md:flex-row justify-between items-center md:items-start text-center md:text-left gap-8 md:gap-0">
-                <h2 className="text-[14vw] sm:text-[12vw] md:text-[10vw] leading-none font-bold tracking-tighter opacity-100 font-family:var(--font-grotesk) uppercase text-[#0a0a0a]">
-                    bytedocker
-                </h2>
+            {/* Top Brand Section replaced with CTA */}
+            <div className="relative py-12 md:py-20 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12 w-full">
+                <div className="text-center md:text-left">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-dmsans uppercase leading-[1.1] md:whitespace-nowrap">
+                        You scrolled this far, you might as well <span className="text-accent-orange">say hi.</span>
+                    </h2>
+                </div>
 
-                {/* Floating decorative element with animation*/}
-                <div className="md:mt-8 opacity-40 hidden sm:block animate-float-slow">
-                    <div className="w-12 h-12 border-[2px] border-dashed border-[#ff8c00] rotate-45"></div>
+                <div className="shrink-0 w-full md:w-auto">
+                    <button
+                        onClick={openScheduler}
+                        className="px-10 py-5 rounded-none bg-accent-orange text-white font-black text-sm md:text-base uppercase tracking-widest border-[3px] border-[#0a0a0a] shadow-neo hover:-translate-y-0.5 hover:shadow-neo-lg active:translate-y-0 transition-all cursor-pointer whitespace-nowrap w-full md:w-auto text-center"
+                    >
+                        Schedule a call
+                    </button>
                 </div>
             </div>
 
             {/* Divider Line */}
-            <div className="w-full border-b-[3px] border-dashed border-[#0a0a0a] mb-12 md:mb-16"></div>
+            <div className="w-full border-b border-[#0a0a0a]/10 mb-12 md:mb-16"></div>
 
-            {/* Content Grid - Three Boxed Sections */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 grow">
+            {/* Content Grid - Clean, borderless columns matching target design */}
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-10 lg:gap-8 grow items-start text-left">
 
-                {/* Left Column - Navigation */}
-                <div className="relative">
-                    <div className="bg-[#f5f0e8] border-[3px] border-[#0a0a0a] shadow-neo p-8 md:p-10 h-full flex flex-col">
-                        {/* Column label */}
-                        <div className="flex items-center gap-2 mb-8">
-                            <span className="text-[10px] font-ibmplexmonomedium opacity-60 font-bold text-[#ff8c00]">01</span>
-                            <h4 className="text-sm md:text-base font-bold font-family:var(--font-grotesk) text-[#0a0a0a] uppercase tracking-wide">Navigation</h4>
-                        </div>
-
-                        {/* Navigation links */}
-                        <div className="space-y-4 md:space-y-5 flex-1">
-                            {[
-                                { id: "01", name: "Our Process", href: "/#process" },
-                                { id: "02", name: "Vetting Standards", href: "/how-we-vet-developers" },
-                                { id: "03", name: "Success Stories", href: "/case-studies" },
-                                { id: "04", name: "Join Network", href: "/for-developers" },
-                                { id: "05", name: "Hire Now", href: "/hire" },
-                                { id: "06", name: "FAQ for Companies", href: "/faq-for-companies" },
-                                { id: "07", name: "Testimonials", href: "/testimonials" },
-                                { id: "08", name: "About Us", href: "/about-us" },
-                                { id: "09", name: "Our Theory", href: "/our-theory" }
-                            ].map((link) => (
-                                <Link
-                                    key={link.id}
-                                    href={link.href}
-                                    className="flex items-center gap-3 group block"
-                                >
-                                    <span className="text-xs font-bold text-[#ff8c00] opacity-60 font-ibmplexmonomedium">{link.id}</span>
-                                    <span className="text-base md:text-lg font-bold font-family:var(--font-grotesk) group-hover:translate-x-2 transition-transform duration-300 text-[#0a0a0a] uppercase tracking-tight">
-                                        {link.name}
-                                    </span>
-                                </Link>
-                            ))}
-                        </div>
-
-                        {/* Decorative dot */}
-                        <div className="absolute -top-2 -right-2 w-2 h-2 bg-[#ff8c00] rounded-full"></div>
+                {/* Brand / Logo Column (spans 2 columns) */}
+                <div className="col-span-2 space-y-4">
+                    <div className="flex items-center gap-2">
+                        <h2 className="text-2xl font-montserrat font-bold tracking-tighter uppercase text-foreground">
+                            bytedocker
+                        </h2>
+                    </div>
+                    <p className="font-dmsans text-sm md:text-base text-foreground/60 leading-relaxed max-w-xs">
+                        Bytedocker connects businesses with elite remote developers to build high-performance products.
+                    </p>
+                    {/* Social Icons */}
+                    <div className="flex items-center gap-4 pt-2">
+                        <Link href="#" aria-label="LinkedIn" className="text-foreground opacity-60 hover:opacity-100 hover:text-accent-orange transition-all">
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c-0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </Link>
+                        <Link href="#" aria-label="X" className="text-foreground opacity-60 hover:opacity-100 hover:text-accent-orange transition-all">
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </Link>
+                        <Link href="#" aria-label="Instagram" className="text-foreground opacity-60 hover:opacity-100 hover:text-accent-orange transition-all">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </Link>
+                        <Link href="#" aria-label="Facebook" className="text-foreground opacity-60 hover:opacity-100 hover:text-accent-orange transition-all">
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                            </svg>
+                        </Link>
+                        <Link href="#" aria-label="YouTube" className="text-foreground opacity-60 hover:opacity-100 hover:text-accent-orange transition-all">
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.107C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.388.511a3.002 3.002 0 0 0-2.11 2.107C0 8.053 0 12 0 12s0 3.947.502 5.837a3.003 3.003 0 0 0 2.11 2.107C4.495 20.455 12 20.455 12 20.455s7.505 0 9.388-.511a3.003 3.003 0 0 0 2.11-2.107C24 15.947 24 12 24 12s0-3.947-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </Link>
                     </div>
                 </div>
 
-                {/* Middle Column - Insights */}
-                <div className="relative">
-                    <div className="bg-[#f5f0e8] border-[3px] border-[#0a0a0a] shadow-neo p-8 md:p-10 h-full flex flex-col md:border-l-0 md:border-r-0">
-                        {/* Column label */}
-                        <div className="flex items-center gap-2 mb-8">
-                            <span className="text-[10px] font-ibmplexmonomedium opacity-60 font-bold text-[#ff8c00]">02</span>
-                            <h4 className="text-sm md:text-base font-bold font-family:var(--font-grotesk) text-[#0a0a0a] uppercase tracking-wide">Insights</h4>
-                        </div>
+                {/* Hire Column */}
+                <div className="space-y-4">
+                    <h4 className="font-dmsans font-bold text-base md:text-lg text-foreground">Hire</h4>
+                    <div className="space-y-2">
+                        <Link href="/#process" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Our Process
+                        </Link>
+                        <Link href="/how-we-vet-developers" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Vetting Standards
+                        </Link>
+                        <Link href="/hire" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Hire Now
+                        </Link>
+                    </div>
+                </div>
 
-                        {/* Article links */}
-                        <div className="space-y-4 mb-8 flex-1">
-                            <Link href="#" className="block text-sm md:text-base text-[#0a0a0a] underline underline-offset-4 decoration-[#0a0a0a] decoration-[2px] hover:opacity-70 transition-opacity font-dmsans font-bold border-l-[4px] border-[#ff8c00] pl-4">
-                                Scaling Engineering Teams...
+                {/* Company Column */}
+                <div className="space-y-4">
+                    <h4 className="font-dmsans font-bold text-base md:text-lg text-foreground">Company</h4>
+                    <div className="space-y-2">
+                        <Link href="/about-us" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            About Us
+                        </Link>
+                        <Link href="/our-theory" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Our Theory
+                        </Link>
+                        <Link href="/case-studies" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Case Studies
+                        </Link>
+                    </div>
+                </div>
+
+                {/* For Developers Column */}
+                <div className="space-y-4">
+                    <h4 className="font-dmsans font-bold text-base md:text-lg text-foreground">For Developers</h4>
+                    <div className="space-y-2">
+                        <Link href="/for-developers" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            Apply to Network
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Resources Column */}
+                <div className="space-y-4">
+                    <h4 className="font-dmsans font-bold text-base md:text-lg text-foreground">Resources</h4>
+                    <div className="space-y-2">
+                        <Link href="/faq-for-companies" className="font-dmsans text-sm md:text-base text-foreground/60 hover:text-accent-orange transition-colors block">
+                            FAQ for Companies
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Contact Column */}
+                <div className="space-y-4">
+                    <h4 className="font-dmsans font-bold text-base md:text-lg text-foreground">Contact</h4>
+                    <div className="space-y-3 font-dmsans text-sm md:text-base text-foreground/60 leading-relaxed text-left">
+                        <div>
+                            <p className="font-bold text-foreground mb-0.5">Email</p>
+                            <Link href="mailto:contact@bytedocker.com" className="hover:text-accent-orange transition-colors break-all block">
+                                contact@bytedocker.com
                             </Link>
-                            <Link href="#" className="block text-sm md:text-base text-[#0a0a0a] underline underline-offset-4 decoration-[#0a0a0a] decoration-[2px] hover:opacity-70 transition-opacity font-dmsans font-bold border-l-[4px] border-[#ff8c00] pl-4">
-                                Indian Remote Hubs...
-                            </Link>
                         </div>
-
-                        <p className="text-sm opacity-70 mb-8 font-dmsans leading-relaxed text-[#0a0a0a]">
-                            Join our ecosystem to stay updated on talent trends and deployment strategies.
-                        </p>
-
-                        {/* Newsletter Input */}
-                        <div className="relative group w-full">
-                            <input
-                                type="email"
-                                placeholder="Enter email address"
-                                className="w-full h-12 md:h-14 px-6 md:px-8 rounded-none bg-[#ffffff] border-[3px] border-[#0a0a0a] placeholder:text-[#999999] focus:outline-none focus:ring-3 focus:ring-[#ff8c00] transition-all text-sm md:text-base font-dmsans text-[#0a0a0a] shadow-neo-sm"
-                            />
-                            <button className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 aspect-square rounded-none bg-[#0a0a0a] text-[#f5f0e8] flex items-center justify-center hover:shadow-neo transition-all active:translate-y-0.5 p-2 border-[2px] border-[#0a0a0a]">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M5 12h14M12 5l7 7-7 7" />
-                                </svg>
-                            </button>
+                        <div>
+                            <p className="font-bold text-foreground mb-1">HQ</p>
+                            <a 
+                                href="https://www.google.com/maps/place/Bytedocker/@12.9715895,77.5914451,17z/data=!3m2!4b1!5s0x3bae16775b3b1d3d:0x5ce03bb2785b2a10!4m6!3m5!1s0xf7ff5c4e8e6969d:0x3c2f8aaec08d06b5!8m2!3d12.9715895!4d77.5960585!16s%2Fg%2F11y7gdrj3v?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-accent-orange transition-colors inline-flex items-center gap-1"
+                            >
+                                Open in Maps ↗
+                            </a>
                         </div>
-
-                        {/* Decorative dot */}
-                        <div className="absolute -top-2 -right-2 w-2 h-2 bg-[#ff8c00] rounded-full"></div>
                     </div>
                 </div>
 
-                {/* Right Column - Connect */}
-                <div className="relative">
-                    <div className="bg-[#f5f0e8] border-[3px] border-[#0a0a0a] shadow-neo p-8 md:p-10 h-full flex flex-col">
-                        {/* Column label */}
-                        <div className="flex items-center gap-2 mb-8">
-                            <span className="text-[10px] font-ibmplexmonomedium opacity-60 font-bold text-[#ff8c00]">03</span>
-                            <h4 className="text-sm md:text-base font-bold font-family:var(--font-grotesk) text-[#0a0a0a] uppercase tracking-wide">Connect</h4>
-                        </div>
-
-                        {/* Contact Info */}
-                        <div className="space-y-6 md:space-y-8 flex-1 font-dmsans text-sm md:text-base w-full">
-                            {/* Email */}
-                            <div className="space-y-2 border-b-[2px] border-[#0a0a0a] pb-6">
-                                <p className="opacity-60 text-[10px] uppercase tracking-widest font-ibmplexmonomedium font-bold text-[#ff8c00]">Email</p>
-                                <Link href="mailto:contact@bytedocker.com" className="text-base md:text-lg underline underline-offset-4 decoration-[#0a0a0a] decoration-[2px] hover:opacity-70 transition-all font-bold text-[#0a0a0a] break-all">
-                                    contact@bytedocker.com
-                                </Link>
-                            </div>
-
-                            {/* Phone */}
-                            <div className="space-y-2 border-b-[2px] border-[#0a0a0a] pb-6">
-                                <p className="opacity-60 text-[10px] uppercase tracking-widest font-ibmplexmonomedium font-bold text-[#ff8c00]">Phone</p>
-                                <Link href="tel:+91 9980936762" className="text-base md:text-lg underline underline-offset-4 decoration-[#0a0a0a] decoration-[2px] hover:opacity-70 transition-all font-bold text-[#0a0a0a]">
-                                    +91 9980 936 762
-                                </Link>
-                            </div>
-
-                            {/* Address */}
-                            <div className="space-y-2">
-                                <p className="opacity-60 text-[10px] uppercase tracking-widest font-ibmplexmonomedium font-bold text-[#ff8c00]">HQ</p>
-                                <address className="not-italic opacity-80 leading-relaxed text-xs md:text-sm text-[#0a0a0a]">
-                                    Level 15, UB City<br />
-                                    Concorde Towers, Vittal Mallya Rd<br />
-                                    Bengaluru, Karnataka 560001<br />
-                                </address>
-                                <a
-                                    href="https://www.google.com/maps/place/Bytedocker/@12.9715895,77.5914451,17z/data=!3m2!4b1!5s0x3bae16775b3b1d3d:0x5ce03bb2785b2a10!4m6!3m5!1s0xf7ff5c4e8e6969d:0x3c2f8aaec08d06b5!8m2!3d12.9715895!4d77.5960585!16s%2Fg%2F11y7gdrj3v?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex items-center gap-2 text-[10px] md:text-xs font-ibmplexmonomedium uppercase tracking-widest text-[#0a0a0a] opacity-70 hover:opacity-100 hover:text-[#ff8c00] transition-all group"
-                                >
-                                    Open in Maps
-                                    <span className="inline-block translate-y-[1px] transition-transform duration-300 group-hover:translate-x-1">↗</span>
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Decorative dot */}
-                        <div className="absolute -top-2 -right-2 w-2 h-2 bg-[#ff8c00] rounded-full"></div>
-                    </div>
-                </div>
             </div>
 
             {/* Bottom Section - Copyright & Links */}
-            <div className="mt-16 md:mt-20 pt-8 md:pt-10 border-t-[3px] border-[#0a0a0a] flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] md:text-xs font-ibmplexmonomedium uppercase tracking-widest opacity-70 text-center md:text-left text-[#0a0a0a]">
+            <div className="mt-16 md:mt-20 pt-8 md:pt-10 border-t border-[#0a0a0a]/10 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] md:text-xs font-ibmplexmonomedium uppercase tracking-widest opacity-70 text-center md:text-left text-foreground">
                 <p className="max-w-[250px] md:max-w-none font-bold">© 2026 BYTEDOCKER TALENT, ALL RIGHTS RESERVED.</p>
 
                 <div className="flex items-center gap-6 md:gap-12">
-                    <Link href="#" className="hover:opacity-100 transition-opacity font-bold hover:text-[#ff8c00]">Privacy Policy</Link>
-                    <Link href="#" className="hover:opacity-100 transition-opacity font-bold hover:text-[#ff8c00]">Disclaimer</Link>
+                    <Link href="#" className="hover:opacity-100 transition-opacity font-bold hover:text-accent-orange">Privacy Policy</Link>
+                    <Link href="#" className="hover:opacity-100 transition-opacity font-bold hover:text-accent-orange">Disclaimer</Link>
                 </div>
             </div>
 

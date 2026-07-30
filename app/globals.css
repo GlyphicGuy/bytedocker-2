@@ -70,6 +70,7 @@
 
   body {
     @apply antialiased selection:bg-blue-100 selection:text-blue-900 bg-background text-foreground;
+    overflow-x: hidden;
   }
 
   html {
@@ -88,9 +89,9 @@
 }
 
 :root {
-  --background: #f5f0e8;
-  --foreground: #0a0a0a;
-  --card: #f5f0e8;
+  --background: #ffffff;
+  --foreground: #020b32;
+  --card: #ffffff;
   --card-foreground: #0a0a0a;
   --popover: #f5f0e8;
   --popover-foreground: #0a0a0a;
@@ -99,9 +100,11 @@
   --secondary: #f5f0e8;
   --secondary-foreground: #0a0a0a;
   --muted: #e5dfcf;
-  --muted-foreground: #4a4a4a;
-  --accent: #0066ff;
+  --muted-foreground: #051240;
+  --accent: #064ce2;
   --accent-foreground: #f5f0e8;
+  --accent-orange: #064ce2;
+  --accent-blue: #0066ff;
   --accent-yellow: #ffdd00;
   --accent-red: #ff3333;
   --accent-green: #00cc44;
@@ -109,7 +112,7 @@
   --border: #0a0a0a;
   --input: #ffffff;
   --ring: #0a0a0a;
-  --chart-1: #0066ff;
+  --chart-1: #ff8c00;
   --chart-2: #ffdd00;
   --chart-3: #ff3333;
   --chart-4: #00cc44;
@@ -119,7 +122,7 @@
   --sidebar-foreground: #0a0a0a;
   --sidebar-primary: #0a0a0a;
   --sidebar-primary-foreground: #f5f0e8;
-  --sidebar-accent: #0066ff;
+  --sidebar-accent: #ff8c00;
   --sidebar-accent-foreground: #f5f0e8;
   --sidebar-border: #0a0a0a;
   --sidebar-ring: #0a0a0a;
@@ -138,8 +141,10 @@
   --secondary-foreground: #f5f0e8;
   --muted: #4a4a4a;
   --muted-foreground: #a0a0a0;
-  --accent: #0066ff;
+  --accent: #ff8c00;
   --accent-foreground: #f5f0e8;
+  --accent-orange: #ff8c00;
+  --accent-blue: #0066ff;
   --accent-yellow: #ffdd00;
   --accent-red: #ff3333;
   --accent-green: #00cc44;
@@ -147,7 +152,7 @@
   --border: #f5f0e8;
   --input: #2a2a2a;
   --ring: #f5f0e8;
-  --chart-1: #0066ff;
+  --chart-1: #ff8c00;
   --chart-2: #ffdd00;
   --chart-3: #ff3333;
   --chart-4: #00cc44;
@@ -156,7 +161,7 @@
   --sidebar-foreground: #f5f0e8;
   --sidebar-primary: #f5f0e8;
   --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #0066ff;
+  --sidebar-accent: #ff8c00;
   --sidebar-accent-foreground: #f5f0e8;
   --sidebar-border: #f5f0e8;
   --sidebar-ring: #f5f0e8;
@@ -183,6 +188,11 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-red: var(--accent-red);
+  --color-accent-green: var(--accent-green);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);

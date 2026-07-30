@@ -10,16 +10,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-[4px] border-[#0a0a0a] bg-[#0a0a0a] text-[#f5f0e8] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 dark:border-[#f5f0e8] dark:bg-[#f5f0e8] dark:text-[#0a0a0a]",
+        default: "border-[4px] border-[#0a0a0a] bg-[#0a0a0a] text-[#f5f0e8] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 dark:border-[#f5f0e8] dark:bg-background dark:text-foreground",
         outline:
-          "border-[3px] border-[#0a0a0a] bg-[#f5f0e8] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo aria-expanded:bg-[#0a0a0a] aria-expanded:text-[#f5f0e8] dark:border-[#f5f0e8] dark:bg-[#0a0a0a] dark:text-[#f5f0e8] dark:hover:bg-[#f5f0e8] dark:hover:text-[#0a0a0a]",
+          "border-[3px] border-[#0a0a0a] bg-background text-foreground hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo aria-expanded:bg-[#0a0a0a] aria-expanded:text-[#f5f0e8] dark:border-[#f5f0e8] dark:bg-[#0a0a0a] dark:text-[#f5f0e8] dark:hover:bg-background dark:hover:text-foreground",
         secondary:
-          "border-[3px] border-[#0066ff] bg-[#0066ff] text-[#f5f0e8] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 dark:border-[#0066ff] dark:bg-[#0066ff] dark:text-[#0a0a0a]",
+          "border-[3px] border-[#0066ff] bg-[#0066ff] text-[#f5f0e8] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 dark:border-[#0066ff] dark:bg-[#0066ff] dark:text-foreground",
         ghost:
-          "border-[3px] border-transparent hover:border-[#0a0a0a] hover:bg-[#f5f0e8] hover:text-[#0a0a0a] aria-expanded:border-[#0a0a0a] aria-expanded:bg-[#f5f0e8] dark:hover:border-[#f5f0e8] dark:hover:bg-[#1a1a1a] dark:hover:text-[#f5f0e8]",
+          "border-[3px] border-transparent hover:border-[#0a0a0a] hover:bg-background hover:text-foreground aria-expanded:border-[#0a0a0a] aria-expanded:bg-background dark:hover:border-[#f5f0e8] dark:hover:bg-[#1a1a1a] dark:hover:text-[#f5f0e8]",
         destructive:
-          "border-[3px] border-[#ff3333] bg-[#ffcccc] text-[#8b0000] hover:bg-[#ff3333] hover:text-[#f5f0e8] shadow-neo dark:bg-[#ff3333] dark:text-[#0a0a0a] dark:border-[#ff3333]",
-        link: "text-[#0a0a0a] underline-offset-4 hover:underline dark:text-[#f5f0e8]",
+          "border-[3px] border-[#ff3333] bg-[#ffcccc] text-[#8b0000] hover:bg-[#ff3333] hover:text-[#f5f0e8] shadow-neo dark:bg-[#ff3333] dark:text-foreground dark:border-[#ff3333]",
+        link: "text-foreground underline-offset-4 hover:underline dark:text-[#f5f0e8]",
       },
       size: {
         default:

@@ -1,198 +1,147 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { useState } from "react";
+
+const steps = [
+    {
+        id: "source",
+        step: "01",
+        title: "Source",
+        description:
+            "Tell us your technical stack, team culture, and project milestones. We build a custom sourcing profile that scans our elite network of developers.",
+        // ── Drop your image into /public/process/ and update the filename below ──
+        image: "/process/source.png",
+    },
+    {
+        id: "screen",
+        step: "02",
+        title: "Screen",
+        description:
+            "We screen in 7 layers — technical fundamentals, live coding proficiency, and communication excellence — so you only meet the top 1%.",
+        // ── Drop your image into /public/process/ and update the filename below ──
+        image: "/process/screen.png",
+    },
+    {
+        id: "deploy",
+        step: "03",
+        title: "Deploy",
+        description:
+            "Once vetted, we match you with 1–3 hand-picked engineers ready to integrate. From shortlist to deployed in under 18 hours.",
+        // ── Drop your image into /public/process/ and update the filename below ──
+        image: "/process/deploy.png",
+    },
+];
 
 export default function Features() {
-    const [activeSection, setActiveSection] = useState("source");
-
-    useEffect(() => {
-        const observerOptions = {
-            root: null,
-            rootMargin: "-15% 0px -40% 0px", // Focus on the top portion of the viewport
-            threshold: 0
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            // Find the entry that is currently intersecting
-            const intersectingEntry = entries.find(entry => entry.isIntersecting);
-            if (intersectingEntry) {
-                setActiveSection(intersectingEntry.target.id);
-            }
-        }, observerOptions);
-
-        const sections = ["source", "screen", "deploy"];
-        sections.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) observer.observe(el);
-        });
-
-        return () => observer.disconnect();
-    }, []);
-
-    const steps = [
-        { id: "source", title: "Source", subtitle: "Define your requirements" },
-        { id: "screen", title: "Screen", subtitle: "Rigorous tech vetting" },
-        { id: "deploy", title: "Deploy", subtitle: "Match in 18 hours" }
-    ];
+    const [activeStep, setActiveStep] = useState("source");
+    const active = steps.find((s) => s.id === activeStep) ?? steps[0];
 
     return (
-        <section id="process" className="bg-[#f5f0e8] relative overflow-x-clip border-t-[3px] border-[#0a0a0a]">
-            {/* Intro Header */}
-            <div className="container mx-auto px-6 pt-24 pb-12">
-                <h2 className="text-4xl md:text-6xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) max-w-2xl uppercase">
-                    The Engineering Deployment Layer
-                </h2>
-            </div>
+        <section id="process" className="bg-transparent py-24 md:py-32">
+            <div className="container mx-auto px-6">
 
+                <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 items-center">
 
-            <div className="sticky top-0 z-40 bg-[#f5f0e8] border-b-[3px] border-[#0a0a0a] font-ibmplexmonomedium">
-                <div className="container mx-auto px-6 overflow-x-auto no-scrollbar">
-                    <div className="flex items-stretch min-w-[400px] md:min-w-0">
-                        {steps.map((step) => (
-                            <div
-                                key={step.id}
-                                className={`flex-1 py-6 md:py-8 border-b-[4px] transition-all duration-500 cursor-pointer ${activeSection === step.id
-                                    ? "border-[#0a0a0a] opacity-100"
-                                    : "border-[#e5dfcf] opacity-30 hover:opacity-100"
-                                    }`}
-                                onClick={() => {
-                                    document.getElementById(step.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                }}
-                            >
-                                <h4 className="text-[10px] md:text-sm font-black uppercase tracking-widest text-[#0a0a0a] mb-1">{step.title}</h4>
-                                <p className="text-[8px] md:text-[10px] uppercase font-bold text-[#4a4a4a] tracking-wider">
-                                    {step.subtitle}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
+                    {/* ── LEFT: heading + vertical accordion ── */}
+                    <div className="w-full lg:w-[38%] shrink-0 flex flex-col">
 
-            {/* Content Sections */}
-            <div className="container mx-auto px-6 pb-12">
-                <div className="divide-y-[3px] divide-[#0a0a0a]">
+                        <p className="font-ibmplexmonomedium text-[10px] uppercase tracking-widest text-accent-orange mb-3">
+                            The Bytedocker Process
+                        </p>
+                        <h2 className="text-4xl md:text-5xl xl:text-6xl font-bold text-foreground uppercase tracking-tight leading-[1.05] mb-12">
+                            The Engineering<br />Deployment Layer
+                        </h2>
 
-                    {/* Source Section */}
-                    <div id="source" className="min-h-[80vh] py-32 flex flex-col md:flex-row items-center gap-16 md:gap-24">
-                        <div className="flex-1 space-y-8">
-                            <h3 className="text-3xl md:text-5xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">
-                                Define Once. <br /> <span className="text-[#ff8c00]">Source Everywhere.</span>
-                            </h3>
-                            <p className="text-lg text-slate-500 leading-relaxed font-dmsans max-w-lg">
-                                Tell us your technical stack, team culture, and project milestones. We build a custom sourcing profile that scans our elite network of 20,000+ developers.
-                            </p>
-                            <ul className="space-y-4 font-ibmplexmonomedium">
-                                {["Stack-specific requirements", "Time-zone alignment", "Cultural fit evaluation"].map(item => (
-                                    <li key={item} className="flex items-center gap-3 text-[11px] font-black uppercase tracking-widest text-slate-700">
-                                        <span className="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> {item}
-                                    </li>
-                                ))}
-                            </ul>
-                            <Link href="/how-we-vet-developers">
-                                <button className="bg-[#0a0a0a] text-[#f5f0e8] font-black uppercase tracking-widest text-[10px] py-4 px-10 rounded-none border-[4px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 transition-all">
-                                    Learn More
-                                </button>
-                            </Link>
-                        </div>
-                        <div className="flex-1 w-full">
-                            <div className="aspect-4/3 bg-[#ffffff] border-[3px] border-[#0a0a0a] rounded-none overflow-hidden shadow-neo">
-                                <Image
-                                    src="/define-once-source.png"
-                                    alt="Define requirements once and source developers everywhere — neobrutalist illustration"
-                                    width={800}
-                                    height={600}
-                                    className="w-full h-full object-cover"
-                                    priority
-                                />
-                            </div>
-                        </div>
-                    </div>
+                        {/* Accordion */}
+                        <div className="relative flex flex-col">
 
-                    {/* Screen Section */}
-                    <div id="screen" className="min-h-[80vh] py-32 flex flex-col md:flex-row items-center gap-16 md:gap-24">
-                        <div className="flex-1 w-full md:order-1 order-2">
-                            <div className="aspect-4/3 bg-[#ffffff] border-[3px] border-[#0a0a0a] rounded-none overflow-hidden shadow-neo">
-                                <Image
-                                    src="/vet-rigorously.png"
-                                    alt="Rigorous developer vetting process — screening for code, communication, and live tests to find the top 1%"
-                                    width={800}
-                                    height={600}
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                        </div>
-                        <div className="flex-1 space-y-8 md:order-2 order-1">
-                            <h3 className="text-3xl md:text-5xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">
-                                Vet Rigorously. <br /> <span className="text-[#ff8c00]">Hire Confidently.</span>
-                            </h3>
-                            <p className="text-lg text-slate-500 leading-relaxed font-dmsans max-w-lg">
-                                We screen for 200+ data points, including technical fundamentals, live coding proficiency, and communication excellence.
-                            </p>
-                            <div className="grid grid-cols-2 gap-4">
-                                {[
-                                    { label: "Rejected", val: "99%", isHighlight: false },
-                                    { label: "Elite", val: "TOP 1%", isHighlight: true }
-                                ].map(s => (
-                                    <div key={s.label} className={`p-5 border-[3px] border-[#0a0a0a] rounded-none bg-[#ffffff] shadow-neo ${s.isHighlight ? 'border-l-[4px] border-l-[#ff8c00]' : ''}`}>
-                                        <p className={`text-[10px] font-black uppercase mb-1 ${s.isHighlight ? 'text-[#ff8c00]' : 'text-[#999999]'}`}>{s.label}</p>
-                                        <p className="text-2xl font-black text-[#0a0a0a] font-ibmplexmonomedium">{s.val}</p>
+                            {/* Vertical connector line */}
+                            <div className="absolute left-[19px] top-8 bottom-8 w-[2px] bg-[#0a0a0a]/10 z-0" />
+
+                            {steps.map((step) => {
+                                const isActive = activeStep === step.id;
+                                return (
+                                    <div key={step.id} className="relative z-10 flex gap-4 mb-4 last:mb-0">
+
+                                        {/* Step number circle — accent when active */}
+                                        <div className={`shrink-0 w-10 h-10 rounded-full border-[2px] flex items-center justify-center font-ibmplexmonomedium text-[11px] font-black tracking-widest transition-all duration-300 mt-[14px] ${isActive
+                                            ? "bg-accent-orange border-accent-orange text-white"
+                                            : "bg-background border-[#0a0a0a]/20 text-[#0a0a0a]/30"
+                                            }`}>
+                                            {step.step}
+                                        </div>
+
+                                        {/* Tab card — left-border accent when active */}
+                                        <div
+                                            role="button"
+                                            tabIndex={0}
+                                            onClick={() => setActiveStep(step.id)}
+                                            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActiveStep(step.id)}
+                                            className={`flex-1 text-left rounded-none px-6 py-5 transition-all duration-300 cursor-pointer border-l-[3px] ${isActive
+                                                ? "border-l-accent-orange bg-accent-orange/[0.04]"
+                                                : "border-l-transparent hover:border-l-accent-orange/30 hover:bg-[#0a0a0a]/[0.02]"
+                                                }`}
+                                        >
+                                            <h3 className={`text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-tight transition-colors duration-300 ${isActive ? "text-[#0a0a0a]" : "text-[#0a0a0a]/35"}`}>
+                                                {step.title}
+                                            </h3>
+
+                                            {/* Expandable description — no CTA */}
+                                            <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isActive ? "max-h-40 opacity-100 mt-3" : "max-h-0 opacity-0"}`}>
+                                                <p className="text-base md:text-lg text-slate-500 leading-relaxed font-dmsans">
+                                                    {step.description}
+                                                </p>
+                                            </div>
+                                        </div>
+
                                     </div>
-                                ))}
-                            </div>
-                            <Link href="/hire">
-                                <button className="bg-[#0a0a0a] text-[#f5f0e8] font-ibmplexmonomedium uppercase tracking-widest text-[10px] py-4 px-10 rounded-none border-[4px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 transition-all">
-                                    Hire Now
-                                </button>
-                            </Link>
+                                );
+                            })}
                         </div>
                     </div>
 
-                    {/* Match Section */}
-                    <div id="deploy" className="min-h-[50vh] py-20 flex flex-col md:flex-row items-center gap-16 md:gap-24">
-                        <div className="flex-1 space-y-8">
-                            <h3 className="text-3xl md:text-5xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">
-                                Deploy Speed. <br /> <span className="text-[#ff8c00]">SCALE FASTER.</span>
-                            </h3>
-                            <p className="text-lg text-[#4a4a4a] leading-relaxed font-dmsans max-w-lg">
-                                Once vetted, we match you with 1-3 hand-picked engineers who are ready to integrate.
-                            </p>
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-6 p-4 border-[3px] border-[#0a0a0a] rounded-none hover:bg-[#f5f0e8] transition-colors cursor-default group shadow-neo border-l-[4px] border-l-[#ff8c00]">
-                                    <div className="w-2 h-2 bg-[#ff8c00] rounded-none"></div>
-                                    <span className="text-xs font-black uppercase tracking-widest text-[#4a4a4a]">18-Hour Shortlist</span>
-                                </div>
-                                <div className="flex items-center gap-6 p-4 border-[3px] border-[#0a0a0a] rounded-none hover:bg-[#f5f0e8] transition-colors cursor-default group shadow-neo">
-                                    <div className="w-2 h-2 bg-[#0a0a0a] rounded-none"></div>
-                                    <span className="text-xs font-black uppercase tracking-widest text-[#4a4a4a]">Replacement Guarantee</span>
-                                </div>
-                            </div>
-                            <Link href="/hire">
-                                <button className="bg-[#0a0a0a] text-[#f5f0e8] font-black uppercase tracking-widest text-[10px] py-4 px-10 rounded-none border-[4px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg active:translate-y-0.5 transition-all">
-                                    Hire a Dev
-                                </button>
-                            </Link>
-                        </div>
-                        <div className="flex-1 w-full">
-                            <div className="bg-[#ffffff] border-[3px] border-[#0a0a0a] rounded-none overflow-hidden shadow-neo aspect-4/3">
-                                <Image
-                                    src="/deploy-scale.png"
-                                    alt="Rapid 48-hour developer deployment conveyor belt — from start to deployed"
-                                    width={800}
-                                    height={800}
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                        </div>
-                    </div>
+                    {/* ── RIGHT: image placeholder ── */}
+                    <div className="flex-1 min-w-0 flex items-center justify-center">
 
+                        {/*
+                            IMAGE PLACEHOLDER
+                            ────────────────────────────────────────────────────
+                            Folder: /public/process/
+                            Files:  source.png  |  screen.png  |  deploy.png
+                            Drop your images in that folder and they'll appear.
+                            Recommended: 1200 × 800px (3:2 ratio)
+                            ────────────────────────────────────────────────────
+                        */}
+                        <div className="relative w-full max-w-[520px] aspect-[3/2] border-[3px] border-[#0a0a0a] overflow-hidden shadow-neo-lg">
+                            {/* Try loading the image; show placeholder if file missing */}
+                            <div
+                                key={active.id}
+                                className="absolute inset-0 bg-cover bg-center transition-opacity duration-500 bg-[#f5f0e8]"
+                                style={{ backgroundImage: `url(${active.image})` }}
+                            />
+
+                            {/* Placeholder overlay — sits behind if image loads, visible if not */}
+                            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-[#0a0a0a]/20 pointer-events-none">
+                                <svg width="48" height="48" viewBox="0 0 44 44" fill="none">
+                                    <rect x="2" y="8" width="40" height="28" stroke="currentColor" strokeWidth="2" />
+                                    <circle cx="14" cy="18" r="4" stroke="currentColor" strokeWidth="2" />
+                                    <path d="M2 30L14 20L22 27L31 17L42 30" stroke="currentColor" strokeWidth="2" />
+                                </svg>
+                                <span className="font-ibmplexmonomedium text-[10px] uppercase tracking-widest font-black">
+                                    /public/process/{active.id}.png
+                                </span>
+                            </div>
+
+                            {/* Step badge */}
+                            <div className="absolute top-4 left-4 bg-accent-orange text-white font-ibmplexmonomedium text-[10px] font-black uppercase tracking-widest px-3 py-1.5 z-10">
+                                {active.step} — {active.title}
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
+
             </div>
         </section>
-
     );
 }
-
-

@@ -27,12 +27,12 @@ const perks = [
 
 export default function FindJobsPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#f5f0e8] selection:bg-black selection:text-white">
+        <div className="flex min-h-screen flex-col bg-background selection:bg-black selection:text-white">
             <Navbar />
             <main className="grow pt-20">
 
                 {/* Hero */}
-                <section className="relative px-6 pt-32 pb-24 bg-[#f5f0e8] overflow-hidden border-b-[4px] border-black min-h-[60vh] flex items-center">
+                <section className="relative px-6 pt-32 pb-24 bg-background overflow-hidden border-b-[4px] border-black min-h-[60vh] flex items-center">
                     <div className="absolute inset-0 pointer-events-none">
                         <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#ffe24b] border-[4px] border-black"></div>
                         <div className="absolute -bottom-16 right-10 w-56 h-56 rounded-full bg-[#ff8a5b] border-[4px] border-black"></div>
@@ -85,7 +85,7 @@ export default function FindJobsPage() {
                 </section>
 
                 {/* Open roles */}
-                <SectionDivider bgTop="bg-[#f5f0e8]" fillBottom="fill-white" />
+                <SectionDivider bgTop="bg-background" fillBottom="fill-white" />
                 <section className="bg-white py-24 px-6 font-dmsans">
                     <div className="container mx-auto max-w-[1200px]">
                         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
@@ -120,8 +120,8 @@ export default function FindJobsPage() {
                 </section>
 
                 {/* Why join */}
-                <SectionDivider bgTop="bg-white" fillBottom="fill-[#f5f0e8]" />
-                <section className="bg-[#f5f0e8] py-24 px-6 font-dmsans">
+                <SectionDivider bgTop="bg-white" fillBottom="fill-background" />
+                <section className="bg-background py-24 px-6 font-dmsans">
                     <div className="container mx-auto max-w-[1200px]">
                         <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-4 tracking-tight">Why join the network</h2>
                         <p className="text-black/70 text-lg mb-16 max-w-lg">What sets working through Bytedocker apart from applying directly or through traditional agencies.</p>
@@ -144,7 +144,7 @@ export default function FindJobsPage() {
                 </section>
 
                 {/* Application form */}
-                <SectionDivider bgTop="bg-[#f5f0e8]" fillBottom="fill-white" />
+                <SectionDivider bgTop="bg-background" fillBottom="fill-white" />
                 <section id="apply" className="bg-white py-24 px-6 font-dmsans">
                     <div className="container mx-auto max-w-[1200px]">
                         <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-4 tracking-tight">Apply to join</h2>

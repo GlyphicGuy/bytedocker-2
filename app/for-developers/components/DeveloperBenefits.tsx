@@ -47,10 +47,10 @@ export default function DeveloperBenefits() {
     ];
 
     return (
-        <section className="py-24 bg-[#f5f0e8] relative border-y-[3px] border-[#0a0a0a]">
+        <section className="py-24 bg-background relative border-y-[3px] border-[#0a0a0a]">
             <div className="container mx-auto px-6 max-w-[1400px]">
                 <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
                         How to get into Bytedocker?
                     </h2>
                 </div>
@@ -67,22 +67,22 @@ export default function DeveloperBenefits() {
                         >
                             <div className="relative mb-10 inline-block w-fit">
                                 {/* Background container for the icon */}
-                                <div className="w-[84px] h-[84px] bg-[#ffffff] rounded-none flex items-center justify-center ml-8 text-[#0a0a0a] shadow-neo relative z-0 border-[3px] border-[#0a0a0a]">
+                                <div className="w-[84px] h-[84px] bg-[#ffffff] rounded-none flex items-center justify-center ml-8 text-foreground shadow-neo relative z-0 border-[3px] border-[#0a0a0a]">
                                     {step.icon}
                                 </div>
                                 {/* Huge overlapping number */}
-                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-[#ff8c00] leading-none font-family:var(--font-grotesk) z-10 select-none drop-shadow-sm">
+                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-accent-orange leading-none font-family:var(--font-grotesk) z-10 select-none drop-shadow-sm">
                                     {step.number}
                                 </div>
                             </div>
 
-                            <h3 className="text-2xl font-black text-[#0a0a0a] font-dmsans tracking-tight mb-4 pr-4 leading-[1.2] uppercase">
+                            <h3 className="text-2xl font-black text-foreground font-dmsans tracking-tight mb-4 pr-4 leading-[1.2] uppercase">
                                 {step.title}
                             </h3>
-                            <p className="text-[#4a4a4a] text-[15px] leading-relaxed font-dmsans">
+                            <p className="text-muted-foreground text-[15px] leading-relaxed font-dmsans">
                                 {step.title === "Technical interview" ? (
                                     <>
-                                        The final reckoning—a tech interview by one of Bytedocker best devs. More on what to expect <Link href="#process" className="text-[#0a0a0a] underline underline-offset-2 hover:text-[#ff8c00] transition-colors font-black">here</Link>.
+                                        The final reckoning—a tech interview by one of Bytedocker best devs. More on what to expect <Link href="#process" className="text-foreground underline underline-offset-2 hover:text-accent-orange transition-colors font-black">here</Link>.
                                     </>
                                 ) : (
                                     step.description

@@ -14,17 +14,17 @@ export const metadata = {
 
 export default function OurTheoryPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#f5f0e8] selection:bg-[#ff8c00]/20 selection:text-[#0a0a0a]">
+        <div className="flex min-h-screen flex-col bg-background selection:bg-accent-orange/20 selection:text-foreground">
             <Navbar />
             <main className="grow pt-20">
                 <TheoryHero />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <CorePrinciples />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <FoundersDilemma />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <HowWeApplyIt />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <TheoryCTA />
             </main>
             <Footer />

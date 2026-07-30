@@ -1,157 +1,98 @@
 "use client";
 
-import Link from "next/link";
+import Script from "next/script";
 
 export default function CTA() {
+    const openScheduler = () => {
+        if (typeof window !== "undefined" && (window as any).Calendly) {
+            (window as any).Calendly.showPopupWidget("https://calendly.com/elbroody3-14/20min");
+        }
+    };
+
     return (
-        <section className="px-4 md:px-6 py-16 md:py-24 bg-[#0a0a0a] border-t-[3px] border-[#f5f0e8] relative overflow-hidden">
-            <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden flex flex-col items-center p-6 md:p-16 group">
-                {/* Decorative Animated Background Elements */}
-                <div className="absolute inset-0 pointer-events-none">
-                    {/* Corner accent squares - Animated */}
-                    <div className="absolute top-8 left-8 w-20 h-20 border-[2px] border-dashed border-[#ff8c00] opacity-20 animate-rotate-slow" style={{ transform: "rotate(45deg)" }}></div>
-                    <div className="absolute bottom-8 right-8 w-16 h-16 border-[2px] border-dashed border-[#ff8c00] opacity-25 animate-rotate-slow" style={{ animationDirection: "reverse", transform: "rotate(45deg)" }}></div>
+        <section className="bg-transparent min-h-[90vh] md:min-h-screen flex items-center py-20 md:py-28 overflow-hidden">
+            {/* Load CSS file safely */}
+            <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 
-                    {/* Floating dots with pulse animation */}
-                    <div className="absolute top-1/4 right-1/3 w-2 h-2 bg-[#ff8c00] rounded-full opacity-40 animate-pulse-gentle"></div>
-                    <div className="absolute bottom-1/3 left-1/4 w-1.5 h-1.5 bg-[#ff8c00] rounded-full opacity-30 animate-pulse-gentle" style={{ animationDelay: "0.5s" }}></div>
-                    <div className="absolute top-1/2 right-1/4 w-2.5 h-2.5 bg-[#ff8c00] rounded-full opacity-35 animate-pulse-gentle" style={{ animationDelay: "1s" }}></div>
+            <div className="container mx-auto px-6 max-w-[1400px] w-full">
 
-                    {/* Diagonal accent lines - Animated */}
-                    <div className="absolute top-12 left-[5%] w-80 h-[2px] bg-gradient-to-r from-[#ff8c00] to-transparent opacity-20 animate-drift-left" style={{ transform: "rotateZ(25deg)" }}></div>
-                    <div className="absolute bottom-1/4 right-[5%] w-96 h-[2px] bg-gradient-to-l from-[#ff8c00] to-transparent opacity-20 animate-drift-right" style={{ transform: "rotateZ(-25deg)" }}></div>
-                </div>
+                {/* Section label */}
+                <p className="font-ibmplexmonomedium text-[10px] uppercase tracking-widest text-accent-orange mb-10">
+                    Book a Call
+                </p>
 
-                <div className="relative z-10 w-full flex flex-col lg:flex-row gap-12 md:gap-16 items-center lg:items-end">
-                    {/* Left Content */}
-                    <div className="flex-1 space-y-8 md:space-y-10 text-center lg:text-left w-full">
-                        <div className="space-y-4">
-                            <span className="text-[#ff8c00] text-[10px] md:text-xs uppercase font-ibmplexmonomedium tracking-[0.2em] font-bold">
-                                30 MINUTES. YOUR STACK. LIVE RESULTS.
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-[#f5f0e8] font-family:var(--font-grotesk) leading-tight uppercase">
-                                Build Your Elite <br className="hidden md:block" /> Engineering Team
+                <div className="flex flex-col lg:flex-row gap-16 xl:gap-24 items-center">
+
+                    {/* ── LEFT: heading + trust signals ── */}
+                    <div className="w-full lg:w-[42%] shrink-0 flex flex-col gap-10">
+
+                        <div className="space-y-5">
+                            <h2 className="text-4xl md:text-5xl xl:text-6xl font-black text-foreground uppercase tracking-tight leading-[1.02] font-dmsans">
+                                Let&apos;s Find Your<br />
+                                <span className="text-accent-orange">Next Engineer.</span>
                             </h2>
-                            <p className="text-sm md:text-lg text-[#cccccc] max-w-xl mx-auto lg:mx-0 leading-relaxed font-dmsans">
-                                Join the top 1% of funded startups that leverage Bytedocker to integrate pre-vetted engineers into their remote team in 18 hours.
+                            <p className="text-muted-foreground text-base md:text-lg font-dmsans leading-relaxed max-w-md">
+                                Pick a time that works for you. In 20 minutes we&apos;ll understand your requirements and discuss what's the best we can offer.
                             </p>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-stretch gap-3 md:gap-4 max-w-xl mx-auto lg:mx-0">
-                            <div className="relative grow group/input">
-                                <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#999999] group-focus-within/input:text-[#f5f0e8] transition-colors">
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                    </svg>
+                        {/* Trust pills */}
+                        <div className="flex flex-col gap-5">
+                            {[
+                                { label: "18H", desc: "Average time-to-shortlist" },
+                                { label: "Top 1%", desc: "Engineers from our vetted network" },
+                                { label: "No commitment", desc: "Free discovery call, no strings attached" },
+                            ].map((item) => (
+                                <div
+                                    key={item.label}
+                                    className="flex items-center py-2"
+                                >
+                                    <span className="font-ibmplexmonomedium text-sm md:text-base font-black uppercase tracking-widest text-accent-orange whitespace-nowrap shrink-0 w-[140px] md:w-[170px] text-right pr-5">
+                                        {item.label}
+                                    </span>
+                                    <div className="w-[2px] h-6 bg-[#0a0a0a]/15 shrink-0" />
+                                    <span className="font-dmsans text-base md:text-lg text-foreground leading-snug pl-5 text-left">
+                                        {item.desc}
+                                    </span>
                                 </div>
-                                <input
-                                    type="email"
-                                    placeholder="Work email"
-                                    className="w-full h-12 md:h-14 pl-12 pr-4 rounded-none bg-[#ffffff] border-[3px] border-[#f5f0e8] placeholder:text-[#999999] text-[#0a0a0a] font-ibmplexmonomedium text-[10px] md:text-xs uppercase focus:outline-none focus:ring-3 focus:ring-[#ff8c00] transition-all font-medium shadow-neo-sm"
-                                    required
-                                />
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* ── RIGHT: Custom Scheduler Card & Loader ── */}
+                    <div className="flex-1 min-w-0 w-full">
+                        <div className="border-[3px] border-[#0a0a0a] shadow-neo bg-[#ffffff] p-8 md:p-12 flex flex-col items-center justify-center text-center gap-6 min-h-[400px]">
+                            <div className="w-16 h-16 border-[3px] border-[#0a0a0a] flex items-center justify-center bg-accent-orange shadow-neo-sm">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
                             </div>
-                            <Link
-                                href="/hire"
-                                className="h-12 md:h-14 px-10 rounded-none bg-[#ff8c00] text-[#0a0a0a] font-black text-[11px] md:text-[12px] uppercase tracking-widest hover:shadow-neo-lg transition-all active:translate-y-0.5 shadow-neo inline-flex items-center justify-center whitespace-nowrap border-[4px] border-[#ff8c00]"
+                            <h3 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase tracking-tight text-foreground font-dmsans">
+                                20-Min Discovery Session
+                            </h3>
+                            <p className="font-dmsans text-base md:text-lg text-muted-foreground max-w-md leading-relaxed">
+                                Let&apos;s map out your remote engineering requirements and find the perfect match. Click below to schedule a time.
+                            </p>
+                            <button
+                                onClick={openScheduler}
+                                className="px-10 py-5 rounded-none bg-accent-orange text-white font-black text-sm md:text-base uppercase tracking-widest border-[3px] border-[#0a0a0a] shadow-neo hover:-translate-y-0.5 hover:shadow-neo-lg active:translate-y-0 transition-all cursor-pointer mt-2"
                             >
-                                Hire Now
-                            </Link>
-                        </div>
-
-                        <div className="text-[#666666] text-[8px] md:text-[10px] uppercase font-ibmplexmonomedium tracking-widest hidden sm:block">
-                            18H MATCH — NO PREP — TRIAL INCLUDED — RESPONSE IN 2 HOURS
+                                Schedule a call
+                            </button>
                         </div>
                     </div>
 
-                    {/* Right Testimonial Card */}
-                    <div className="w-full lg:w-[420px] shrink-0">
-                        <div className="bg-[#ffffff] border-[4px] border-[#f5f0e8] p-8 md:p-10 shadow-neo-lg relative overflow-hidden group/card text-left">
-                            {/* Decorative corner dots */}
-                            <div className="absolute -top-2 -right-2 w-2 h-2 bg-[#ff8c00] rounded-full"></div>
-                            <div className="absolute -bottom-2 -left-2 w-2 h-2 bg-[#ff8c00] rounded-full"></div>
-
-                            {/* Dashed border accent */}
-                            <div className="absolute top-0 right-0 w-12 h-12 border-t-[2px] border-r-[2px] border-dashed border-[#ff8c00] opacity-30"></div>
-
-                            <div className="relative z-10 space-y-6 md:space-y-8">
-                                <p className="text-lg md:text-2xl text-[#0a0a0a] font-medium leading-relaxed font-dmsans tracking-tight">
-                                    "Our team moves faster because they focus on building, not hiring. Bytedocker engineers are ready to push code from day one."
-                                </p>
-                                <div className="space-y-1 border-t-[3px] border-[#0a0a0a] pt-4">
-                                    <p className="text-[10px] uppercase tracking-widest text-[#ff8c00] font-black font-ibmplexmonomedium">
-                                        HEAD OF ENGINEERING
-                                    </p>
-                                    <p className="text-[8px] text-[#999999] uppercase tracking-widest font-bold font-ibmplexmonomedium">
-                                        Series B SaaS Startup
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <style jsx>{`
-                @keyframes rotate-subtle {
-                    0% {
-                        transform: rotate(0deg);
-                    }
-                    100% {
-                        transform: rotate(360deg);
-                    }
-                }
-
-                @keyframes pulse-gentle {
-                    0%, 100% {
-                        opacity: 0.3;
-                        transform: scale(1);
-                    }
-                    50% {
-                        opacity: 0.6;
-                        transform: scale(1.3);
-                    }
-                }
-
-                @keyframes drift-right {
-                    0%, 100% {
-                        transform: rotateZ(-25deg) translateX(0);
-                        opacity: 0.2;
-                    }
-                    50% {
-                        transform: rotateZ(-25deg) translateX(-20px);
-                        opacity: 0.3;
-                    }
-                }
-
-                @keyframes drift-left {
-                    0%, 100% {
-                        transform: rotateZ(25deg) translateX(0);
-                        opacity: 0.2;
-                    }
-                    50% {
-                        transform: rotateZ(25deg) translateX(20px);
-                        opacity: 0.3;
-                    }
-                }
-
-                .animate-rotate-slow {
-                    animation: rotate-subtle 20s linear infinite;
-                }
-
-                .animate-pulse-gentle {
-                    animation: pulse-gentle 3s ease-in-out infinite;
-                }
-
-                .animate-drift-right {
-                    animation: drift-right 4s ease-in-out infinite;
-                }
-
-                .animate-drift-left {
-                    animation: drift-left 4s ease-in-out infinite;
-                }
-            `}</style>
+            {/* Load script (so Calendly object is globally available) */}
+            <Script
+                src="https://assets.calendly.com/assets/external/widget.js"
+                strategy="lazyOnload"
+            />
         </section>
     );
 }
-

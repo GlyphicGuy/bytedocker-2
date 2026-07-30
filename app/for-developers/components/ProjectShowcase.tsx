@@ -35,22 +35,22 @@ export default function ProjectShowcase() {
     ];
 
     return (
-        <section className="py-24 bg-[#f5f0e8] relative overflow-hidden border-y-[3px] border-[#0a0a0a]">
+        <section className="py-24 bg-background relative overflow-hidden border-y-[3px] border-[#0a0a0a]">
             <div className="container mx-auto px-6 max-w-[1400px]">
                 <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-20 pb-12 border-b-[3px] border-[#0a0a0a]">
                     <div className="max-w-2xl">
-                        <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-[#ff8c00] mb-4 block">Social Proof</span>
-                        <h2 className="text-4xl md:text-6xl font-black text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">
+                        <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-accent-orange mb-4 block">Social Proof</span>
+                        <h2 className="text-4xl md:text-6xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
                             Projects won by <br /> your fellas lately
                         </h2>
                     </div>
                     <div className="flex items-center gap-4 py-2 px-6 bg-[#ffffff] rounded-none border-[3px] border-[#0a0a0a] shadow-neo">
                         <span className="flex -space-x-2">
                             {[1, 2, 3].map(i => (
-                                <div key={i} className="w-8 h-8 rounded-none border-2 border-[#ffffff] bg-[#ff8c00] flex items-center justify-center text-[10px] font-black">JD</div>
+                                <div key={i} className="w-8 h-8 rounded-none border-2 border-[#ffffff] bg-accent-orange flex items-center justify-center text-[10px] font-black">JD</div>
                             ))}
                         </span>
-                        <span className="text-[11px] font-black uppercase tracking-widest text-[#0a0a0a]">500+ Devs Active</span>
+                        <span className="text-[11px] font-black uppercase tracking-widest text-foreground">500+ Devs Active</span>
                     </div>
                 </div>
 
@@ -62,15 +62,15 @@ export default function ProjectShowcase() {
                                     <div className="space-y-4">
                                         <div className="flex flex-wrap gap-2">
                                             {project.tags.map(tag => (
-                                                <span key={tag} className="px-3 py-1 bg-[#f5f0e8] border-[2px] border-[#0a0a0a] rounded-none text-[10px] font-ibmplexmonomedium uppercase tracking-tighter text-[#0a0a0a]">
+                                                <span key={tag} className="px-3 py-1 bg-background border-[2px] border-[#0a0a0a] rounded-none text-[10px] font-ibmplexmonomedium uppercase tracking-tighter text-foreground">
                                                     {tag}
                                                 </span>
                                             ))}
                                         </div>
-                                        <h3 className="text-2xl md:text-3xl font-black text-[#0a0a0a] font-dmsans group-hover:text-[#ff8c00] transition-colors uppercase">
+                                        <h3 className="text-2xl md:text-3xl font-black text-foreground font-dmsans group-hover:text-accent-orange transition-colors uppercase">
                                             {project.title}
                                         </h3>
-                                        <p className="text-[#4a4a4a] text-base font-dmsans max-w-2xl leading-relaxed">
+                                        <p className="text-muted-foreground text-base font-dmsans max-w-2xl leading-relaxed">
                                             {project.description}
                                         </p>
                                     </div>
@@ -82,8 +82,8 @@ export default function ProjectShowcase() {
                                             { label: "Involvement", val: project.stats.involvement }
                                         ].map(s => (
                                             <div key={s.label} className="space-y-1">
-                                                <p className="text-[9px] font-ibmplexmonomedium uppercase tracking-widest text-[#4a4a4a]">{s.label}</p>
-                                                <p className="text-sm font-black text-[#0a0a0a] uppercase">{s.val}</p>
+                                                <p className="text-[9px] font-ibmplexmonomedium uppercase tracking-widest text-muted-foreground">{s.label}</p>
+                                                <p className="text-sm font-black text-foreground uppercase">{s.val}</p>
                                             </div>
                                         ))}
                                     </div>

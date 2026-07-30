@@ -6,7 +6,7 @@ export default function AboutCTA() {
             <div className="container mx-auto max-w-[1200px]">
                 <div className="border-[3px] border-[#f5f0e8] rounded-none p-12 md:p-16 flex flex-col md:flex-row items-start justify-between gap-12 shadow-neo bg-[#0a0a0a]">
                     <div className="max-w-xl">
-                        <p className="text-xs font-ibmplexmonomedium text-[#ff8c00] uppercase tracking-widest mb-6 font-black">Work with us</p>
+                        <p className="text-xs font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Work with us</p>
                         <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) text-[#f5f0e8] uppercase">
                             Hire the engineers we spent years finding.
                         </h2>
@@ -16,7 +16,7 @@ export default function AboutCTA() {
                         <div className="flex flex-wrap gap-4">
                             <Link
                                 href="/hire"
-                                className="inline-flex items-center bg-[#f5f0e8] hover:shadow-neo-lg text-[#0a0a0a] font-black text-base px-7 py-3.5 rounded-none transition-all font-ibmplexmonomedium border-[4px] border-[#f5f0e8] shadow-neo active:translate-y-0.5 uppercase tracking-widest text-xs"
+                                className="inline-flex items-center bg-background hover:shadow-neo-lg text-foreground font-black text-base px-7 py-3.5 rounded-none transition-all font-ibmplexmonomedium border-[4px] border-[#f5f0e8] shadow-neo active:translate-y-0.5 uppercase tracking-widest text-xs"
                             >
                                 Hire a developer
                             </Link>
@@ -30,7 +30,7 @@ export default function AboutCTA() {
                     </div>
 
                     <div className="w-full md:w-[240px] shrink-0 border-[3px] border-[#f5f0e8] rounded-none p-6 flex flex-col gap-4 shadow-neo bg-[#1a1a1a]">
-                        <p className="text-xs font-ibmplexmonomedium text-[#ff8c00] uppercase tracking-widest font-black">Who we are</p>
+                        <p className="text-xs font-ibmplexmonomedium text-accent-orange uppercase tracking-widest font-black">Who we are</p>
                         <div className="border-t-[3px] border-[#f5f0e8] pt-4 divide-y-[3px] divide-[#f5f0e8]">
                             {[
                                 ["Kyiv-founded", "Now global"],

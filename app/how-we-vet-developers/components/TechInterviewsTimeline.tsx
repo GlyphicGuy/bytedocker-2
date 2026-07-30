@@ -40,7 +40,7 @@ export default function TechInterviewsTimeline() {
                 <div className="max-w-3xl divide-y-[3px] divide-[#f5f0e8] border-t-[3px] border-[#f5f0e8]">
                     {steps.map((step) => (
                         <div key={step.num} className="py-8 flex gap-8 items-start">
-                            <span className="text-sm font-ibmplexmonomedium text-[#ff8c00] pt-0.5 shrink-0 w-8 font-black">{step.num}</span>
+                            <span className="text-sm font-ibmplexmonomedium text-accent-orange pt-0.5 shrink-0 w-8 font-black">{step.num}</span>
                             <div>
                                 <h3 className="text-lg font-dmsans font-black text-[#f5f0e8] mb-2">{step.title}</h3>
                                 <p className="text-[#cccccc] leading-relaxed text-sm">{step.description}</p>
@@ -50,7 +50,7 @@ export default function TechInterviewsTimeline() {
                 </div>
 
                 <div className="mt-10">
-                    <button className="bg-[#f5f0e8] hover:shadow-neo-lg text-[#0a0a0a] font-black text-base px-7 py-3.5 rounded-none transition-all font-ibmplexmonomedium border-[4px] border-[#f5f0e8] shadow-neo active:translate-y-0.5 uppercase tracking-widest text-xs">
+                    <button className="bg-background hover:shadow-neo-lg text-foreground font-black text-base px-7 py-3.5 rounded-none transition-all font-ibmplexmonomedium border-[4px] border-[#f5f0e8] shadow-neo active:translate-y-0.5 uppercase tracking-widest text-xs">
                         Hire vetted developer
                     </button>
                 </div>

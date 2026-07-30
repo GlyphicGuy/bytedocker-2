@@ -23,19 +23,19 @@ export default function WhyChooseUs() {
     ];
 
     return (
-        <section className="bg-[#f5f0e8] py-20 px-6 font-dmsans">
+        <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] mb-12 max-w-xl tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 max-w-xl tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
                     Why companies trust our infrastructure
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 divide-y-[3px] md:divide-y-0 border-[3px] border-[#0a0a0a] rounded-none overflow-hidden shadow-neo bg-[#ffffff]">
                     {items.map((item, i) => (
                         <div key={item.num} className={`p-8 flex gap-6 items-start border-b-[3px] border-[#0a0a0a] ${i % 2 === 0 ? "md:border-r-[3px] md:border-b-0" : ""} ${i % 2 === 0 ? "" : ""}`}>
-                            <span className="text-sm font-ibmplexmonomedium text-[#ff8c00] shrink-0 w-8 pt-0.5 font-black">{item.num}</span>
+                            <span className="text-sm font-ibmplexmonomedium text-accent-orange shrink-0 w-8 pt-0.5 font-black">{item.num}</span>
                             <div>
-                                <h3 className="text-lg font-dmsans font-black text-[#0a0a0a] mb-2">{item.title}</h3>
-                                <p className="text-[#4a4a4a] text-sm leading-relaxed">{item.description}</p>
+                                <h3 className="text-lg font-dmsans font-black text-foreground mb-2">{item.title}</h3>
+                                <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
                             </div>
                         </div>
                     ))}

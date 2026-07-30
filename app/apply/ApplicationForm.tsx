@@ -100,7 +100,7 @@ export default function ApplicationForm() {
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="Your name"
                     />
                 </div>
@@ -116,7 +116,7 @@ export default function ApplicationForm() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="your@email.com"
                     />
                 </div>
@@ -132,7 +132,7 @@ export default function ApplicationForm() {
                         value={formData.phone}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="Your phone"
                     />
                 </div>
@@ -147,7 +147,7 @@ export default function ApplicationForm() {
                         value={formData.experience}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                     >
                         <option value="entry">Entry Level</option>
                         <option value="junior">Junior (1-3 years)</option>
@@ -167,7 +167,7 @@ export default function ApplicationForm() {
                         value={formData.position}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="e.g., Frontend Developer"
                     />
                 </div>
@@ -183,7 +183,7 @@ export default function ApplicationForm() {
                         value={formData.portfolio}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="https://yourportfolio.com"
                     />
                 </div>
@@ -199,7 +199,7 @@ export default function ApplicationForm() {
                         value={formData.linkedin}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition"
                         placeholder="https://linkedin.com/in/yourprofile"
                     />
                 </div>
@@ -215,17 +215,17 @@ export default function ApplicationForm() {
                         onChange={handleChange}
                         required
                         rows={4}
-                        className="w-full px-4 py-3 border-2 border-black bg-[#f5f0e8] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#ff8c00] transition resize-none"
+                        className="w-full px-4 py-3 border-2 border-black bg-background font-mono text-sm focus:outline-none focus:bg-white focus:border-accent-orange transition resize-none"
                         placeholder="Tell us why you're interested..."
                     />
                 </div>
 
                 {/* Submit Button */}
-                <div className="p-6 col-span-1 lg:col-span-2 bg-[#ff8c00]">
+                <div className="p-6 col-span-1 lg:col-span-2 bg-accent-orange">
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full px-8 py-4 bg-black text-[#ff8c00] font-mono font-bold text-lg border-2 border-black hover:bg-[#ff8c00] hover:text-black transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full px-8 py-4 bg-black text-accent-orange font-mono font-bold text-lg border-2 border-black hover:bg-accent-orange hover:text-black transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isSubmitting ? "Submitting..." : "Submit Application"}
                     </button>

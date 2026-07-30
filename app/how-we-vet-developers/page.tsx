@@ -16,25 +16,25 @@ export const metadata = {
 
 export default function VettingProcessPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#f5f0e8] selection:bg-[#ff8c00]/20 selection:text-[#0a0a0a]">
+        <div className="flex min-h-screen flex-col bg-background selection:bg-accent-orange/20 selection:text-foreground">
             <Navbar />
             <main className="grow pt-20">
                 <VettingHero />
 
                 <FastProcessSteps />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <div id="top-vetted-developers">
                     <TopVettedDevelopers />
                 </div>
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <TechInterviewsTimeline />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <TooStrict />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <WhyChooseUs />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <Testimonials />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-[#f5f0e8]"></div>
+                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <VettingCTA />
             </main>
             <Footer />

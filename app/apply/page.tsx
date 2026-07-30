@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function ApplyPage() {
     return (
-        <main className="min-h-screen bg-[#f5f0e8] py-20 px-4 md:px-6">
+        <main className="min-h-screen bg-background py-20 px-4 md:px-6">
             <div className="max-w-4xl mx-auto">
                 <div className="mb-12">
                     <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">

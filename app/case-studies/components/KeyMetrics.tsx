@@ -7,15 +7,15 @@ export default function KeyMetrics() {
     ];
 
     return (
-        <section className="bg-[#f5f0e8] py-24 px-6 font-dmsans border-y-[3px] border-[#0a0a0a]">
+        <section className="bg-background py-24 px-6 font-dmsans border-y-[3px] border-[#0a0a0a]">
             <div className="container mx-auto max-w-[1200px]">
                 <div className="flex flex-col md:flex-row items-start gap-16">
 
                     <div className="md:w-[340px] shrink-0">
-                        <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] mb-5 tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
                             Results that speak for themselves
                         </h2>
-                        <p className="text-[#4a4a4a] text-lg leading-relaxed">
+                        <p className="text-muted-foreground text-lg leading-relaxed">
                             Aggregated across all Bytedocker placements since 2022.
                         </p>
                     </div>
@@ -26,8 +26,8 @@ export default function KeyMetrics() {
                                 key={i}
                                 className={`p-10 ${i % 2 === 0 ? "sm:border-r-[3px] border-[#0a0a0a]" : ""} ${i < 2 ? "border-b-[3px] border-[#0a0a0a]" : ""}`}
                             >
-                                <p className="text-4xl md:text-5xl font-black text-[#ff8c00] mb-3 font-family:var(--font-grotesk)">{m.value}</p>
-                                <p className="text-sm text-[#4a4a4a] leading-relaxed uppercase font-ibmplexmonomedium">{m.label}</p>
+                                <p className="text-4xl md:text-5xl font-black text-accent-orange mb-3 font-family:var(--font-grotesk)">{m.value}</p>
+                                <p className="text-sm text-muted-foreground leading-relaxed uppercase font-ibmplexmonomedium">{m.label}</p>
                             </div>
                         ))}
                     </div>

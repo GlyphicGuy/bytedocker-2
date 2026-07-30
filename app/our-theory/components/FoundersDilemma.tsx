@@ -38,25 +38,25 @@ export default function FoundersDilemma() {
     const ProblemIcon = () => (
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="14" cy="14" r="12" stroke="#0a0a0a" strokeWidth="2" />
-            <circle cx="14" cy="14" r="8" fill="#ff8c00" />
+            <circle cx="14" cy="14" r="8" fill="var(--accent-orange)" />
         </svg>
     );
 
     const SuccessIcon = () => (
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="14" cy="14" r="12" stroke="#0a0a0a" strokeWidth="2" fill="#ff8c00" />
+            <circle cx="14" cy="14" r="12" stroke="#0a0a0a" strokeWidth="2" fill="var(--accent-orange)" />
             <path d="M8 14L12 18L20 10" stroke="#0a0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
 
     return (
-        <section className="bg-[#f5f0e8] py-20 px-6 font-dmsans">
+        <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
                 <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] mb-4 tracking-tight uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight uppercase">
                         The Founder's Dilemma
                     </h2>
-                    <p className="text-[#4a4a4a] text-lg max-w-2xl font-dmsans">
+                    <p className="text-muted-foreground text-lg max-w-2xl font-dmsans">
                         Firefighting vs. Founding. If you're still debugging preventable issues, you have a talent problem, not a tech problem.
                     </p>
                 </div>
@@ -64,8 +64,8 @@ export default function FoundersDilemma() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
                     {/* The Problem */}
                     <div>
-                        <h3 className="text-2xl font-black text-[#0a0a0a] mb-6 uppercase font-dmsans">
-                            <span className="text-[#ff8c00]">The Problem</span>
+                        <h3 className="text-2xl font-black text-foreground mb-6 uppercase font-dmsans">
+                            <span className="text-accent-orange">The Problem</span>
                         </h3>
                         <div className="space-y-4">
                             {problems.map((item, index) => (
@@ -75,10 +75,10 @@ export default function FoundersDilemma() {
                                             <ProblemIcon />
                                         </div>
                                         <div>
-                                            <p className="font-black text-[#0a0a0a] mb-2 font-dmsans">
+                                            <p className="font-black text-foreground mb-2 font-dmsans">
                                                 {item.problem}
                                             </p>
-                                            <p className="text-[#4a4a4a] text-sm font-dmsans">
+                                            <p className="text-muted-foreground text-sm font-dmsans">
                                                 {item.impact}
                                             </p>
                                         </div>
@@ -90,8 +90,8 @@ export default function FoundersDilemma() {
 
                     {/* The Solution */}
                     <div>
-                        <h3 className="text-2xl font-black text-[#0a0a0a] mb-6 uppercase font-dmsans">
-                            Our <span className="text-[#ff8c00]">Solution</span>
+                        <h3 className="text-2xl font-black text-foreground mb-6 uppercase font-dmsans">
+                            Our <span className="text-accent-orange">Solution</span>
                         </h3>
                         <div className="space-y-4">
                             {solutions.map((item, index) => (
@@ -101,10 +101,10 @@ export default function FoundersDilemma() {
                                             <SuccessIcon />
                                         </div>
                                         <div>
-                                            <p className="font-black text-[#0a0a0a] mb-2 font-dmsans">
+                                            <p className="font-black text-foreground mb-2 font-dmsans">
                                                 {item.title}
                                             </p>
-                                            <p className="text-[#4a4a4a] text-sm font-dmsans">
+                                            <p className="text-muted-foreground text-sm font-dmsans">
                                                 {item.description}
                                             </p>
                                         </div>
@@ -115,8 +115,8 @@ export default function FoundersDilemma() {
                     </div>
                 </div>
 
-                <div className="border-[3px] border-[#ff8c00] bg-[#ff8c00]/5 shadow-neo p-8 text-center">
-                    <p className="text-[#0a0a0a] text-lg font-black font-dmsans leading-relaxed">
+                <div className="border-[3px] border-accent-orange bg-accent-orange/5 shadow-neo p-8 text-center">
+                    <p className="text-foreground text-lg font-black font-dmsans leading-relaxed">
                         We shift the burden of resilience from the founder to the engineer.
                     </p>
                 </div>

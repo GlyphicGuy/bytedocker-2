@@ -27,8 +27,8 @@ export default function Navbar() {
       // Determine if scrolled enough to change appearance
       setIsScrolled(currentScrollY > 20);
 
-      // Smart Header Logic: Hide on scroll down, show on scroll up
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+      // Smart Header Logic: Hide on scroll down, show on scroll up (unless mobile menu is open)
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100 && !isMobileMenuOpen) {
         setIsVisible(false);
       } else {
         setIsVisible(true);
@@ -47,14 +47,13 @@ export default function Navbar() {
         clearTimeout(companiesHoverTimeoutRef.current);
       }
     };
-  }, []);
+  }, [isMobileMenuOpen]);
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 w-full z-50 font-ibmplexmonomedium transition-all duration-500 ease-in-out py-4 ${isMobileMenuOpen ? "bg-[#f5f0e8]" : "bg-[#f5f0e8]"
-          } ${isScrolled ? "shadow-neo border-b-4 border-[#0a0a0a]" : "border-b-4 border-[#0a0a0a]"} ${isVisible ? "translate-y-0" : "-translate-y-full"
-          }`}
+        className={`fixed left-4 right-4 mx-auto max-w-[1400px] z-50 font-ibmplexmonomedium transition-all duration-300 ease-in-out bg-background/95 backdrop-blur-md border-[3px] border-[#0a0a0a] dark:border-[#f5f0e8] shadow-neo ${isScrolled ? "top-3 py-2.5" : "top-4 md:top-6 py-4"
+          } ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-32 opacity-0 pointer-events-none"}`}
       >
         <div className="container mx-auto px-6 max-w-[1400px] flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
@@ -81,34 +80,34 @@ export default function Navbar() {
               className="h-full py-2"
             >
               <DropdownMenu open={isCompaniesOpen} onOpenChange={setIsCompaniesOpen}>
-                <DropdownMenuTrigger className="text-[13px] font-bold text-[#0a0a0a] hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
+                <DropdownMenuTrigger className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
                   For Companies
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 mt-2 font-ibmplexmonomedium p-2 bg-[#f5f0e8] border-[3px] border-[#0a0a0a] shadow-neo-lg">
+                <DropdownMenuContent className="w-56 mt-2 font-ibmplexmonomedium p-2 bg-background border-[3px] border-[#0a0a0a] shadow-neo-lg">
                   <Link href="/how-we-vet-developers" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-[#0a0a0a]">How we vet developers</span>
+                      <span className="font-bold text-foreground">How we vet developers</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/faq-for-companies" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-[#0a0a0a]">FAQ for companies</span>
+                      <span className="font-bold text-foreground">FAQ for companies</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/case-studies" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-[#0a0a0a]">Case studies</span>
+                      <span className="font-bold text-foreground">Case studies</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/testimonials" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-[#0a0a0a]">Testimonials</span>
+                      <span className="font-bold text-foreground">Testimonials</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/about-us" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-[#0a0a0a]">About us</span>
+                      <span className="font-bold text-foreground">About us</span>
                     </DropdownMenuItem>
                   </Link>
                 </DropdownMenuContent>
@@ -131,24 +130,24 @@ export default function Navbar() {
               className="h-full py-2"
             >
               <DropdownMenu open={isServicesOpen} onOpenChange={setIsServicesOpen}>
-                <DropdownMenuTrigger className="text-[13px] font-bold text-[#0a0a0a] hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
+                <DropdownMenuTrigger className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
                   Services
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-[calc(100vw-80px)] max-w-[1250px] mt-4 p-0 bg-[#f5f0e8] border-[4px] border-[#0a0a0a] shadow-neo-lg overflow-hidden" align="center" sideOffset={15}>
+                <DropdownMenuContent className="w-[calc(100vw-80px)] max-w-[1250px] mt-4 p-0 bg-background border-[4px] border-[#0a0a0a] shadow-neo-lg overflow-hidden" align="center" sideOffset={15}>
                   <div className="p-16">
                     <div className="grid grid-cols-[250px_1fr] gap-16">
                       <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-[#0a0a0a] tracking-tight font-family:var(--font-grotesk) uppercase">Hire by role</h3>
-                        <p className="text-xs text-[#4a4a4a] uppercase tracking-widest font-ibmplexmonomedium">Tailored recruitment for specific positions</p>
+                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-family:var(--font-grotesk) uppercase">Hire by role</h3>
+                        <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Tailored recruitment for specific positions</p>
                       </div>
                       <div className="grid grid-cols-3 gap-x-12 gap-y-5">
                         {/* Column 1 */}
                         <div className="flex flex-col gap-4">
                           {["Full-stack developers", "Front-end developers", "Back-end developers", "Mobile developers", "Game developers", "DevOps"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -156,8 +155,8 @@ export default function Navbar() {
                         <div className="flex flex-col gap-4">
                           {["Cloud engineers", "AI engineers", "Machine Learning engineers", "Data analysts", "Data engineers", "Data scientists"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -165,8 +164,8 @@ export default function Navbar() {
                         <div className="flex flex-col gap-4">
                           {["Blockchain developers", "Automation QA engineers"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -175,16 +174,16 @@ export default function Navbar() {
 
                     <div className="grid grid-cols-[250px_1fr] gap-16 mt-20">
                       <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-[#0a0a0a] tracking-tight font-family:var(--font-grotesk) uppercase">Hire by skill</h3>
-                        <p className="text-xs text-[#4a4a4a] uppercase tracking-widest font-ibmplexmonomedium">Find experts in your stack</p>
+                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-family:var(--font-grotesk) uppercase">Hire by skill</h3>
+                        <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Find experts in your stack</p>
                       </div>
                       <div className="grid grid-cols-3 gap-x-12 gap-y-5">
                         {/* Column 1 */}
                         <div className="flex flex-col gap-4">
                           {["React developers", "Angular developers", "Node.js developers", "JavaScript developers", "Next.js developers", "Vue.js developers", "Three.js developers"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -192,8 +191,8 @@ export default function Navbar() {
                         <div className="flex flex-col gap-4">
                           {["Python developers", "Unity developers", "Django developers", "Java developers", "Ruby on Rails developers", "PHP developers", "Laravel developers"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -201,8 +200,8 @@ export default function Navbar() {
                         <div className="flex flex-col gap-4">
                           {[".NET developers", "ASP.NET developers", "iOS developers", "Flutter developers", "React Native developers", "Android developers"].map((item) => (
                             <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-[#4a4a4a] text-[13px] font-medium transition-colors group-hover:text-[#0a0a0a]">Hire</span>
-                              <span className="text-[#0a0a0a] text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
+                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
+                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
                             </Link>
                           ))}
                         </div>
@@ -211,7 +210,7 @@ export default function Navbar() {
 
                     <div className="mt-20 border-t-[3px] border-[#0a0a0a] pt-10 flex justify-between items-center">
                       <div className="flex gap-4">
-                        <p className="text-[11px] text-[#4a4a4a] font-ibmplexmonomedium uppercase tracking-widest">( 04 ) Specialized Engineering Services</p>
+                        <p className="text-[11px] text-muted-foreground font-ibmplexmonomedium uppercase tracking-widest">( 04 ) Specialized Engineering Services</p>
                       </div>
                       <Link href="/services">
                         <button className="flex items-center gap-3 px-8 py-3.5 bg-[#0a0a0a] text-[#f5f0e8] rounded-none text-[11px] font-black uppercase tracking-widest hover:shadow-neo-lg transition-all hover:shadow-neo shadow-neo active:translate-y-0.5 group border-[4px] border-[#0a0a0a]">
@@ -232,15 +231,15 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-[13px] font-bold text-[#0a0a0a] hover:text-[#0066ff] transition-colors uppercase tracking-wider font-family:var(--font-grotesk)"
+                className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider font-family:var(--font-grotesk)"
               >
                 {item.name}
               </Link>
             ))}
 
             <Link href="/our-theory">
-              <button className="relative border-[3px] border-[#0a0a0a] bg-[#ff8c00] text-[#0a0a0a] text-[11px] font-black px-6 py-2.5 rounded-none uppercase tracking-widest transition-all duration-300 shadow-neo-sm hover:shadow-neo-lg active:translate-y-0.5 group hover:bg-[#ff8c00] before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10">
-                <span className="relative z-10 flex items-center gap-2">
+              <button className="relative border-[3px] border-[#0a0a0a] bg-accent-orange text-foreground text-[11px] font-black px-6 py-2.5 rounded-none uppercase tracking-widest transition-all duration-300 shadow-neo-sm hover:shadow-neo-lg active:translate-y-0.5 group hover:bg-accent-orange before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10">
+                <span className="relative z-10 flex items-center gap-2 text-white">
                   Our Theory
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:rotate-12">
                     <path d="M12 5v14M5 12h14" />
@@ -253,12 +252,12 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3">
               <Link href="/find-jobs">
-                <button className="border-[3px] border-[#0a0a0a] text-[#0a0a0a] text-[11px] font-black px-6 py-3 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm border-[#0a0a0a]">
+                <button className="border-[3px] border-[#0a0a0a] text-foreground text-[11px] font-black px-6 py-3 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm border-[#0a0a0a]">
                   Find Jobs
                 </button>
               </Link>
               <Link href="/hire">
-                <button className="bg-[#0a0a0a] text-[#f5f0e8] text-[11px] font-black px-8 py-3.5 rounded-none uppercase tracking-widest hover:shadow-neo-lg transition-all hover:shadow-neo shadow-neo active:translate-y-0.5 border-[4px] border-[#0a0a0a]">
+                <button className="border-[3px] border-[#0a0a0a] text-foreground text-[11px] font-black px-8 py-3.5 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm">
                   Hire Now
                 </button>
               </Link>
@@ -280,15 +279,16 @@ export default function Navbar() {
 
       </nav>
       {/* Mobile Menu Overlay */}
-      <div className={`lg:hidden fixed inset-0 top-[72px] bg-[#f5f0e8] z-50 transition-transform duration-500 ease-in-out border-t-4 border-[#0a0a0a] ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex flex-col p-8 gap-8 overflow-y-auto max-h-[calc(100vh-72px)]">
+      <div className={`lg:hidden fixed left-4 right-4 z-40 bg-background transition-all duration-300 ease-in-out border-[3px] border-[#0a0a0a] dark:border-[#f5f0e8] shadow-neo overflow-hidden ${isScrolled ? "top-[76px]" : "top-[92px] md:top-[104px]"
+        } ${isMobileMenuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
+        <div className="flex flex-col p-6 gap-6 overflow-y-auto max-h-[calc(100vh-120px)]">
           <div className="space-y-4">
-            <p className="text-[10px] uppercase tracking-widest text-[#4a4a4a] font-bold">Main</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Main</p>
             <div className="flex flex-col gap-6">
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/for-developers" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">For Developers</Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/about-us" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">About Us</Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/our-theory" className="text-2xl font-bold text-[#ff8c00] font-family:var(--font-grotesk) uppercase flex items-center gap-2">Our Theory <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg></Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/case-studies" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">Case Studies</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/for-developers" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">For Developers</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/about-us" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">About Us</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/our-theory" className="text-2xl font-bold text-accent-orange font-family:var(--font-grotesk) uppercase flex items-center gap-2">Our Theory <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg></Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/case-studies" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">Case Studies</Link>
             </div>
           </div>
 
@@ -297,7 +297,7 @@ export default function Navbar() {
               onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
               className="w-full flex items-center justify-between text-left"
             >
-              <p className="text-[10px] uppercase tracking-widest text-[#4a4a4a] font-bold">Services</p>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Services</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -317,7 +317,7 @@ export default function Navbar() {
             <div className={`space-y-6 overflow-hidden transition-all duration-500 ease-in-out ${isMobileServicesOpen ? "max-h-[3000px] opacity-100 mt-6" : "max-h-0 opacity-0"}`}>
               <div className="space-y-6 pl-4 border-l-[3px] border-[#0a0a0a]">
                 <div className="space-y-4">
-                  <p className="text-[10px] uppercase tracking-widest text-[#4a4a4a] font-ibmplexmonomedium">Hire by role</p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-ibmplexmonomedium">Hire by role</p>
                   <div className="flex flex-col gap-4">
                     {["Full-stack developers", "Front-end developers", "Back-end developers", "Mobile developers", "Game developers", "DevOps", "Cloud engineers", "AI engineers", "Machine Learning engineers", "Data analysts", "Data engineers", "Data scientists", "Blockchain developers", "Automation QA engineers"].map((item) => (
                       <Link
@@ -327,7 +327,7 @@ export default function Navbar() {
                           setIsMobileServicesOpen(false);
                         }}
                         href={`/services/${item.toLowerCase().replace(/ /g, "-")}`}
-                        className="text-lg font-bold text-[#0a0a0a]"
+                        className="text-lg font-bold text-foreground"
                       >
                         {item}
                       </Link>
@@ -346,7 +346,7 @@ export default function Navbar() {
                           setIsMobileServicesOpen(false);
                         }}
                         href={`/services/${item.toLowerCase().replace(/ /g, "-")}`}
-                        className="text-lg font-bold text-[#0a0a0a]"
+                        className="text-lg font-bold text-foreground"
                       >
                         {item}
                       </Link>
@@ -360,7 +360,7 @@ export default function Navbar() {
                     setIsMobileServicesOpen(false);
                   }}
                   href="/services"
-                  className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#0a0a0a] pt-4 font-family:var(--font-grotesk)"
+                  className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground pt-4 font-family:var(--font-grotesk)"
                 >
                   View all services
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -369,13 +369,13 @@ export default function Navbar() {
             </div>
 
             <div className="flex flex-col gap-6 pt-6">
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet" className="text-2xl font-bold text-[#0a0a0a] font-family:var(--font-grotesk) uppercase">How we vet</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">How we vet</Link>
             </div>
           </div>
 
           <div className="mt-auto space-y-4 pt-8">
-            <Link onClick={() => setIsMobileMenuOpen(false)} href="/hire" className="block w-full text-center bg-[#0a0a0a] text-[#f5f0e8] p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all active:translate-y-0.5 border-[4px] border-[#0a0a0a] shadow-neo">Hire Now</Link>
-            <Link onClick={() => setIsMobileMenuOpen(false)} href="/find-jobs" className="block w-full text-center border-[3px] border-[#0a0a0a] text-[#0a0a0a] p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all active:translate-y-0.5 shadow-neo-sm">Find Jobs</Link>
+            <Link onClick={() => setIsMobileMenuOpen(false)} href="/hire" className="block w-full text-center border-[3px] border-[#0a0a0a] text-foreground hover:bg-[#0a0a0a] hover:text-[#f5f0e8] p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all hover:shadow-neo active:translate-y-0.5 shadow-neo-sm">Hire Now</Link>
+            <Link onClick={() => setIsMobileMenuOpen(false)} href="/find-jobs" className="block w-full text-center border-[3px] border-[#0a0a0a] text-foreground p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all active:translate-y-0.5 shadow-neo-sm">Find Jobs</Link>
           </div>
         </div>
       </div>

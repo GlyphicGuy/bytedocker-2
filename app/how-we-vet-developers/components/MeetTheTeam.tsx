@@ -15,9 +15,9 @@ export default function MeetTheTeam() {
     ];
 
     return (
-        <section className="bg-[#f5f0e8] py-20 px-6 font-dmsans">
+        <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-[#0a0a0a] mb-12 tracking-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 tracking-tight font-family:var(--font-grotesk) uppercase">
                     Meet the team
                 </h2>
 
@@ -31,8 +31,8 @@ export default function MeetTheTeam() {
                                     </svg>
                                 </div>
                             </div>
-                            <p className="font-dmsans font-black text-[#0a0a0a] text-base">{member.name}</p>
-                            <p className="text-xs font-ibmplexmonomedium text-[#ff8c00] uppercase tracking-widest mt-1 font-black">{member.role}</p>
+                            <p className="font-dmsans font-black text-foreground text-base">{member.name}</p>
+                            <p className="text-xs font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mt-1 font-black">{member.role}</p>
                         </div>
                     ))}
                 </div>
