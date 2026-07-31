@@ -1,143 +1,311 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Animate from "@/components/ui/Animate";
 
-gsap.registerPlugin(ScrollTrigger);
+const plans = [
+    {
+        id: "01",
+        badge: "Flexible",
+        model: "Hourly",
+        tagline: "Pay only for what you use.",
+        description:
+            "Spin up elite engineers on-demand. Perfect for audits, sprint boosts, or exploratory builds where scope is still evolving.",
+        cta: "Start Hourly",
+        accent: "#064ce2",
+        perks: [
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                ),
+                label: "Billed to the minute"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                    </svg>
+                ),
+                label: "Cancel any time"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                ),
+                label: "Live in under 4 hrs"
+            },
+        ],
+        highlights: [
+            "No minimum commitment",
+            "Dedicated Slack channel",
+            "Daily standups included",
+            "Code review on demand",
+        ],
+    },
+    {
+        id: "02",
+        badge: "Most Popular",
+        model: "Contract",
+        tagline: "Fixed scope. Predictable cost.",
+        description:
+            "Structured engagements for defined projects. We scope, staff, and deliver — with milestone-based billing and full accountability.",
+        cta: "Start Contract",
+        accent: "#0a0a0a",
+        featured: true,
+        perks: [
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                ),
+                label: "Milestone billing"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                ),
+                label: "NDA + IP protection"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                ),
+                label: "Weekly progress reports"
+            },
+        ],
+        highlights: [
+            "Custom SLA agreement",
+            "Dedicated project manager",
+            "Full source code handoff",
+            "30-day warranty included",
+        ],
+    },
+    {
+        id: "03",
+        badge: "Long Term",
+        model: "Full-Time",
+        tagline: "Your team, our vetting.",
+        description:
+            "Embed a top-tier engineer into your team permanently. They work your hours, use your tools, and are fully aligned to your roadmap.",
+        cta: "Hire Full-Time",
+        accent: "#064ce2",
+        perks: [
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                ),
+                label: "Global talent network"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                ),
+                label: "Timezone matched"
+            },
+            {
+                icon: (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                ),
+                label: "Top 1% vetted"
+            },
+        ],
+        highlights: [
+            "Direct team integration",
+            "Trial period available",
+            "Replacement guarantee",
+            "Culture-fit screening",
+        ],
+    },
+];
+
+const globalPerks = [
+    {
+        icon: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+        ),
+        title: "Global Network",
+        desc: "Engineers across 40+ countries, pre-vetted and ready to ship.",
+    },
+    {
+        icon: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+            </svg>
+        ),
+        title: "Timezone Match",
+        desc: "We match engineers to your team's overlap window — no 2 AM standups.",
+    },
+    {
+        icon: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+        ),
+        title: "Zero Risk Hiring",
+        desc: "Trial periods, replacement guarantees, and full NDA protection on every engagement.",
+    },
+    {
+        icon: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+        ),
+        title: "Top 1% Talent",
+        desc: "Grueling 5-stage vetting. Only the best make it into our active pool.",
+    },
+];
 
 export default function Comparisons() {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-    const steps = [
-        {
-            id: "01",
-            title: "Pre-vetted matching is our core infrastructure.",
-            subtitle: "Requirement Analysis",
-            description: "We dive deep into your tech stack and company culture to build a 100% accurate developer profile.",
-        },
-        {
-            id: "02",
-            title: "Deploy 10x faster with our pre-vetted network.",
-            subtitle: "Technical Vetting",
-            description: "Only the top 1% of engineers pass our rigorous multi-stage coding and communication assessment.",
-        },
-        {
-            id: "03",
-            title: "Scale your engineering team with zero risk.",
-            subtitle: "Team Integration",
-            description: "Start with a trial to ensure the perfect fit for your remote workflows.",
-        },
-        {
-            id: "04",
-            title: "Engineered for high-performing startups.",
-            subtitle: "Long-term Support",
-            description: "Continuous performance monitoring and dedicated success management for your remote team.",
-        }
-    ];
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            cardsRef.current.forEach((card, index) => {
-                if (!card) return;
-
-                // Pin the card
-                if (index < cardsRef.current.length - 1) {
-                    ScrollTrigger.create({
-                        trigger: card,
-                        start: "top top",
-                        pin: true,
-                        pinSpacing: false,
-                        scrub: true,
-                        invalidateOnRefresh: true,
-                    });
-                }
-            });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section ref={containerRef} id="how-it-works" className="relative bg-background">
-            <div className="flex flex-col">
-                {steps.map((step, idx) => (
-                    <div
-                        key={idx}
-                        ref={(el) => { cardsRef.current[idx] = el; }}
-                        className="h-dvh w-full relative flex items-center justify-center overflow-hidden border-b-[3px] border-[#0a0a0a] bg-background"
-                        style={{ zIndex: idx + 1 }}
-                    >
-                        {/* Technical Stroke Background (Dots Pattern) */}
-                        <div className="absolute inset-0 pointer-events-none">
-                            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <pattern id={`dots-${idx}`} x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-                                        <circle cx="15" cy="15" r="2" fill="#d4cfc4" />
-                                    </pattern>
-                                </defs>
-                                <rect width="100%" height="100%" fill={`url(#dots-${idx})`} />
-                            </svg>
+        <section id="how-it-works" className="relative bg-transparent overflow-hidden">
+
+            <div className="container mx-auto px-6 pt-16 md:pt-20 pb-20 md:pb-24 relative z-10">
+
+                {/* Section Header */}
+                <Animate direction="up" duration={650} delay={0}>
+                    <div className="mb-16 md:mb-20">
+                        <p className="font-ibmplexmonomedium text-[10px] uppercase tracking-widest text-accent-orange mb-4 font-bold">
+                            / Hiring Models
+                        </p>
+                        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                            <h2 className="text-4xl md:text-6xl xl:text-7xl font-bold text-foreground uppercase tracking-tight leading-[1.05]">
+                                Choose Your<br />
+                                <span className="text-accent-orange">Engagement</span> Model.
+                            </h2>
                         </div>
+                    </div>
+                </Animate>
 
-                        {/* Dashed Line Accents - Solid Stroke */}
-                        <div className="absolute inset-0 pointer-events-none">
-                            <div className="absolute top-1/4 left-0 w-full border-t-[2px] border-dashed border-[#0a0a0a]/20"></div>
-                            <div className="absolute bottom-1/4 left-0 w-full border-t-[2px] border-dashed border-[#0a0a0a]/20"></div>
-                            <div className="absolute left-[15%] md:left-1/4 top-0 h-full border-l-[2px] border-dashed border-[#0a0a0a]/20"></div>
-                            <div className="absolute right-[15%] md:right-1/4 top-0 h-full border-l-[2px] border-dashed border-[#0a0a0a]/20"></div>
-                        </div>
+                {/* 3 Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16 md:mb-24">
+                    {plans.map((plan, i) => (
+                        <Animate key={plan.id} direction="up" duration={650} delay={i * 100}>
+                            <div
+                                className={`relative flex flex-col group transition-all duration-300 border-[3px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg hover:-translate-y-1 ${plan.featured
+                                    ? "bg-[#0a0a0a] text-[#f5f0e8]"
+                                    : "bg-background text-foreground hover:bg-[#fafafa]"
+                                    }`}
+                            >
+                                {/* Top accent bar */}
+                                <div
+                                    className={`h-[4px] w-full ${plan.featured ? "bg-accent-orange" : "bg-[#0a0a0a]/10 group-hover:bg-accent-orange transition-colors duration-300"}`}
+                                />
 
-                        <div className="container mx-auto px-6 relative z-10">
-                            <div className="grid grid-cols-12 gap-4 md:gap-8 items-center">
-                                {/* Large Number Accent - Solid Color */}
-                                <div className="col-span-12 lg:col-span-4 flex justify-center lg:justify-start">
-                                    <span className="text-[10rem] sm:text-[15rem] md:text-[20rem] font-bold text-accent-orange leading-none block select-none font-family:var(--font-grotesk)">
-                                        {step.id}
-                                    </span>
-                                </div>
+                                <div className="flex flex-col h-fit p-8 md:p-10 lg:p-12">
 
-                                {/* Content Section */}
-                                <div className="col-span-12 lg:col-span-8 space-y-6 md:space-y-8 text-center lg:text-left -mt-8 md:mt-0">
-                                    <div className="inline-flex items-center gap-4">
-                                        <div className="hidden md:block w-12 h-[3px] bg-[#0a0a0a]"></div>
-                                        <span className="text-[9px] md:text-xs font-ibmplexmonomedium uppercase tracking-[0.3em] text-muted-foreground">
-                                            {step.subtitle}
+                                    {/* Badge + Number */}
+                                    <div className="flex items-center justify-between mb-8">
+                                        <span className={`text-[9px] font-ibmplexmonomedium font-bold uppercase tracking-widest px-3 py-1.5 border-[2px] ${plan.featured
+                                            ? "border-accent-orange text-accent-orange"
+                                            : "border-[#0a0a0a]/20 text-muted-foreground group-hover:border-accent-orange group-hover:text-accent-orange transition-colors"
+                                            }`}>
+                                            {plan.badge}
+                                        </span>
+                                        <span className={`text-5xl font-black leading-none select-none ${plan.featured ? "text-[#f5f0e8]/10" : "text-[#0a0a0a]/06"}`}>
+                                            {plan.id}
                                         </span>
                                     </div>
 
-                                    <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-foreground font-family:var(--font-grotesk) leading-[1.1] tracking-tight px-4 md:px-0 uppercase">
-                                        {step.title}
-                                    </h2>
-
-                                    <p className="text-sm md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 font-dmsans leading-relaxed px-4 md:px-0">
-                                        {step.description}
+                                    {/* Model title */}
+                                    <h3 className={`text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-3 ${plan.featured ? "text-[#f5f0e8]" : "text-foreground"}`}>
+                                        {plan.model}
+                                    </h3>
+                                    <p className={`text-xs font-ibmplexmonomedium uppercase tracking-widest mb-6 ${plan.featured ? "text-accent-orange" : "text-accent-orange"}`}>
+                                        {plan.tagline}
                                     </p>
 
-                                    <div className="pt-2 md:pt-8 flex justify-center lg:justify-start">
-                                        <Link
-                                            href="/hire"
-                                            className="group inline-flex items-center gap-4 md:gap-6 text-[10px] md:text-[12px] font-black uppercase tracking-widest text-[#f5f0e8] bg-[#0a0a0a] px-8 md:px-10 py-3 md:py-4 rounded-none border-[4px] border-[#0a0a0a] hover:shadow-neo-lg transition-all shadow-neo active:translate-y-0.5"
-                                        >
-                                            Hire Now
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-2 transition-transform">
-                                                <path d="M5 12h14M12 5l7 7-7 7" />
-                                            </svg>
-                                        </Link>
+                                    {/* Description */}
+                                    <p className={`text-base md:text-lg font-dmsans leading-relaxed mb-8 ${plan.featured ? "text-[#f5f0e8]/70" : "text-muted-foreground"}`}>
+                                        {plan.description}
+                                    </p>
+
+                                    {/* Perks row */}
+                                    <div className="flex flex-col gap-3 mb-8">
+                                        {plan.perks.map((perk) => (
+                                            <div key={perk.label} className="flex items-center gap-3">
+                                                <span className={`flex-shrink-0 ${plan.featured ? "text-accent-orange" : "text-accent-orange"}`}>{perk.icon}</span>
+                                                <span className={`text-xs md:text-[13px] font-ibmplexmonomedium uppercase tracking-wide font-bold ${plan.featured ? "text-[#f5f0e8]/80" : "text-foreground/60"}`}>
+                                                    {perk.label}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Divider */}
+                                    <div className={`h-[2px] w-full mb-8 ${plan.featured ? "bg-[#f5f0e8]/10" : "bg-[#0a0a0a]/08"}`} />
+
+                                    {/* Highlights checklist */}
+                                    <div className="flex flex-col gap-3 flex-1">
+                                        {plan.highlights.map((h) => (
+                                            <div key={h} className="flex items-start gap-3">
+                                                <div className={`w-4 h-4 flex-shrink-0 flex items-center justify-center mt-1 ${plan.featured ? "text-accent-orange" : "text-accent-orange"}`}>
+                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                                        <path d="M2 7L5.5 10.5L12 4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <span className={`text-base font-dmsans ${plan.featured ? "text-[#f5f0e8]/80" : "text-foreground/70"}`}>{h}</span>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </Animate>
+                    ))}
+                </div>
 
-                        {/* Technical Labels (Vertical) */}
-                        <div className="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 hidden xl:flex flex-col gap-24 text-[10px] font-ibmplexmonomedium text-muted-foreground uppercase tracking-[0.5em] rotate-180 [writing-mode:vertical-lr]">
-                            <span>Infrastructure Layer // {step.id}</span>
-                            <span>Deployment Logic // 04-2026</span>
-                        </div>
-                    </div>
-                ))}
+                {/* Global perks strip */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+                    {globalPerks.map((perk, i) => (
+                        <Animate key={perk.title} direction="up" duration={600} delay={i * 80}>
+                            <div
+                                className={`flex flex-col items-center text-center gap-4 py-10 px-8 group transition-colors duration-300 ${i < globalPerks.length - 1 ? "border-b-[1px] md:border-b-0 md:border-r-[1px] border-[#0a0a0a]/15" : ""}`}
+                            >
+                                <div className="text-accent-orange transition-colors duration-300">
+                                    {perk.icon}
+                                </div>
+                                <div className="flex flex-col items-center">
+                                    <h4 className="text-base md:text-lg font-black uppercase tracking-tight text-accent-orange transition-colors duration-300 mb-2 font-ibmplexmonomedium">
+                                        {perk.title}
+                                    </h4>
+                                    <p className="text-sm md:text-base text-muted-foreground transition-colors duration-300 font-dmsans leading-relaxed max-w-[200px]">
+                                        {perk.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        </Animate>
+                    ))}
+                </div>
+
             </div>
         </section>
     );

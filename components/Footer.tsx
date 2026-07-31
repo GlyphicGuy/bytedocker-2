@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Animate from "@/components/ui/Animate";
 
 export default function Footer() {
     const openScheduler = () => {
@@ -11,7 +12,7 @@ export default function Footer() {
 
     return (
         <footer 
-            className="w-full text-foreground flex flex-col pt-12 md:pt-16 px-6 md:px-12 pb-12 overflow-hidden selection:bg-[#0a0a0a] selection:text-[#f5f0e8] relative"
+            className="w-full text-foreground flex flex-col pt-4 md:pt-6 px-6 md:px-12 pb-12 overflow-hidden selection:bg-[#0a0a0a] selection:text-[#f5f0e8] relative"
             style={{
                 background: "linear-gradient(to bottom, transparent 0%, var(--background) 70%)"
             }}
@@ -19,28 +20,29 @@ export default function Footer() {
 
 
             {/* Top Brand Section replaced with CTA */}
-            <div className="relative py-12 md:py-20 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12 w-full">
-                <div className="text-center md:text-left">
+            <div className="relative py-10 md:py-14 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12 w-full">
+                <Animate direction="up" duration={650} delay={0} className="text-center md:text-left">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-dmsans uppercase leading-[1.1] md:whitespace-nowrap">
                         You scrolled this far, you might as well <span className="text-accent-orange">say hi.</span>
                     </h2>
-                </div>
+                </Animate>
 
-                <div className="shrink-0 w-full md:w-auto">
+                <Animate direction="up" duration={650} delay={120} className="shrink-0 w-full md:w-auto">
                     <button
                         onClick={openScheduler}
                         className="px-10 py-5 rounded-none bg-accent-orange text-white font-black text-sm md:text-base uppercase tracking-widest border-[3px] border-[#0a0a0a] shadow-neo hover:-translate-y-0.5 hover:shadow-neo-lg active:translate-y-0 transition-all cursor-pointer whitespace-nowrap w-full md:w-auto text-center"
                     >
                         Schedule a call
                     </button>
-                </div>
+                </Animate>
             </div>
 
             {/* Divider Line */}
             <div className="w-full border-b border-[#0a0a0a]/10 mb-12 md:mb-16"></div>
 
             {/* Content Grid - Clean, borderless columns matching target design */}
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-10 lg:gap-8 grow items-start text-left">
+            <Animate direction="up" duration={700} delay={80}>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-10 lg:gap-8 grow items-start text-left">
 
                 {/* Brand / Logo Column (spans 2 columns) */}
                 <div className="col-span-2 space-y-4">
@@ -161,7 +163,7 @@ export default function Footer() {
                 </div>
 
             </div>
-
+            </Animate>
             {/* Bottom Section - Copyright & Links */}
             <div className="mt-16 md:mt-20 pt-8 md:pt-10 border-t border-[#0a0a0a]/10 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] md:text-xs font-ibmplexmonomedium uppercase tracking-widest opacity-70 text-center md:text-left text-foreground">
                 <p className="max-w-[250px] md:max-w-none font-bold">© 2026 BYTEDOCKER TALENT, ALL RIGHTS RESERVED.</p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Animate from "@/components/ui/Animate";
 
 export default function LogoCloud() {
     const logos = [
@@ -86,7 +87,7 @@ export default function LogoCloud() {
                 <div className="flex flex-col-reverse lg:flex-row items-stretch gap-12 lg:gap-16">
 
                     {/* Left: Spotlight Card (~35-40%) */}
-                    <div className="w-full lg:w-[20%] shrink-0">
+                    <Animate direction="left" duration={700} delay={100} className="w-full lg:w-[20%] shrink-0">
                         <div className="relative w-full aspect-[4/5] overflow-hidden rounded-none border-[3px] border-[#0a0a0a] shadow-neo bg-[#f5f0e8]">
                             {spotlightCards.map((card, idx) => (
                                 <div
@@ -135,39 +136,43 @@ export default function LogoCloud() {
                                 ))}
                             </div>
                         </div>
-                    </div>
+                    </Animate>
 
                     {/* Right: Title + Carousel (~60-65%) */}
                     <div className="flex-1 flex flex-col justify-center min-w-0">
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0a0a0a] font-family:var(--font-grotesk) uppercase tracking-tight leading-[1.1] mb-10 md:mb-14">
-                            Engineers<br />previously at
-                        </h2>
+                        <Animate direction="up" duration={700} delay={80}>
+                            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0a0a0a] font-family:var(--font-grotesk) uppercase tracking-tight leading-[1.1] mb-10 md:mb-14">
+                                Engineers<br />previously at
+                            </h2>
+                        </Animate>
 
                         {/* Carousel — fixed max-width container showing 5-6 logos at a time, bounded away from screen edge */}
-                        <div className="relative overflow-hidden w-full max-w-[1300px]">
-                            {/* Fade edges for smooth visual blending */}
-                            <div className="absolute inset-y-0 left-0 w-12 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
-                            <div className="absolute inset-y-0 right-0 w-16 md:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
+                        <Animate direction="up" duration={700} delay={200}>
+                            <div className="relative overflow-hidden w-full max-w-[1300px]">
+                                {/* Fade edges for smooth visual blending */}
+                                <div className="absolute inset-y-0 left-0 w-12 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute inset-y-0 right-0 w-16 md:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
 
-                            {/* Scrolling container */}
-                            <div className="h-20 md:h-24 flex items-center overflow-hidden">
-                                <div
-                                    ref={carouselRef}
-                                    className="flex gap-6 items-center will-change-transform transition-none"
-                                >
-                                    {[...logos, ...logos].map((logo, idx) => (
-                                        <div
-                                            key={idx}
-                                            className="flex-shrink-0 w-[140px] md:w-[150px] flex items-center justify-center px-3 group cursor-default"
-                                        >
-                                            <span className={`text-xl md:text-2xl font-black uppercase tracking-tighter transition-all duration-300 opacity-30 group-hover:opacity-80 ${logo.color}`}>
-                                                {logo.name}
-                                            </span>
-                                        </div>
-                                    ))}
+                                {/* Scrolling container */}
+                                <div className="h-20 md:h-24 flex items-center overflow-hidden">
+                                    <div
+                                        ref={carouselRef}
+                                        className="flex gap-6 items-center will-change-transform transition-none"
+                                    >
+                                        {[...logos, ...logos].map((logo, idx) => (
+                                            <div
+                                                key={idx}
+                                                className="flex-shrink-0 w-[140px] md:w-[150px] flex items-center justify-center px-3 group cursor-default"
+                                            >
+                                                <span className={`text-xl md:text-2xl font-black uppercase tracking-tighter transition-all duration-300 opacity-30 group-hover:opacity-80 ${logo.color}`}>
+                                                    {logo.name}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </Animate>
                     </div>
 
                 </div>
