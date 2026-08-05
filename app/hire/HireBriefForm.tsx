@@ -75,7 +75,7 @@ export default function HireBriefForm() {
                 onClose={() => setAlertState((prev) => ({ ...prev, open: false }))}
             />
             <form
-                className="border-[4px] border-black overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-[8px_8px_0_#000]"
+                className="border-[4px] border-black overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-[8px_8px_0_#000] lg:min-h-[530px]"
                 onSubmit={handleSubmit}
             >
                 <div className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -90,7 +90,7 @@ export default function HireBriefForm() {
                         autoComplete="off"
                     />
                 </div>
-                <div className="p-10 md:p-14 border-b-[4px] lg:border-b-0 lg:border-r-[4px] border-black space-y-6 bg-[#fef6da]">
+                <div className="p-10 md:p-14 border-b-[4px] lg:border-b-0 lg:border-r-[4px] border-black space-y-6 bg-[#B6C9E9]">
                     <div>
                         <label className="text-xs font-ibmplexmonomedium text-black uppercase tracking-widest block mb-2">Company / Project name</label>
                         <input

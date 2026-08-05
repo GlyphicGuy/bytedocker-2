@@ -1,9 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
-import SectionDivider from "@/components/SectionDivider";
-import HireBriefForm from "@/app/hire/HireBriefForm";
+import Script from "next/script";
+
+import HireOptionsTabs from "@/app/hire/HireOptionsTabs";
 import Link from "next/link";
+import GlobalBackground from "@/components/GlobalBackground";
+import Animate from "@/components/ui/Animate";
+import Comparisons from "@/components/Comparisons";
 
 export const metadata = {
     title: "Hire a Developer | Bytedocker Talent",
@@ -18,52 +22,36 @@ const steps = [
 ];
 
 const stackOptions = [
-    "React / Next.js", "Node.js", "Python", "Go", "TypeScript",
-    "React Native", "Kubernetes", "PostgreSQL", "AWS / GCP", "MLOps",
+    // Frontend & Mobile
+    "React / Next.js", "Vue / Nuxt", "Svelte", "TypeScript", "React Native", "Flutter",
+    // Backend & Languages
+    "Node.js", "Python / FastAPI", "Go", "Rust", "Ruby on Rails", "Java",
+    // Web3 & Crypto
+    "Solidity / EVM", "Rust / Solana", "Smart Contracts", "Web3.js / Ethers", "DeFi Protocol Dev",
+    // DevOps & Cloud
+    "Kubernetes / Docker", "Terraform / IaC", "AWS / GCP / Azure", "CI/CD Pipelines", "MLOps / AI Infra",
+    // Databases & Data
+    "PostgreSQL / MySQL", "MongoDB / Redis", "GraphQL / REST APIs"
 ];
 
 export default function HireNowPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-background selection:bg-black selection:text-white">
+        <div className="flex min-h-screen flex-col bg-background selection:bg-black selection:text-white relative">
+            <GlobalBackground />
             <Navbar />
-            <main className="grow pt-20">
+            <main className="grow pt-20 relative z-10">
 
                 {/* Hero */}
-                <section className="relative px-6 pt-32 pb-24 bg-background overflow-hidden border-b-[4px] border-black min-h-[60vh] flex items-center">
-                    <div className="absolute inset-0 pointer-events-none">
-                        <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#ffe24b] border-[4px] border-black"></div>
-                        <div className="absolute -bottom-16 right-10 w-56 h-56 rounded-full bg-[#ff8a5b] border-[4px] border-black"></div>
-                        <div className="absolute top-12 right-1/3 w-20 h-20 bg-white border-[4px] border-black rotate-12"></div>
-                        <div className="absolute inset-0 opacity-[0.08]">
-                            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <pattern id="grid-hire" width="36" height="36" patternUnits="userSpaceOnUse">
-                                        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="black" strokeWidth="2" />
-                                    </pattern>
-                                </defs>
-                                <rect width="100%" height="100%" fill="url(#grid-hire)" />
-                            </svg>
-                        </div>
-                    </div>
-
+                <section className="relative px-6 pt-32 pb-24 bg-transparent overflow-hidden min-h-[60vh] flex items-center">
                     <div className="container mx-auto max-w-[1400px] relative z-10 flex flex-col md:flex-row gap-16 items-center">
                         <div className="flex-1 max-w-2xl">
-                            <div className="inline-flex items-center gap-3 mb-8 bg-white p-2 pr-6 border-[4px] border-black shadow-[6px_6px_0_#000]">
-                                <span className="w-8 h-8 bg-black text-white flex items-center justify-center text-[10px] font-bold">BY</span>
-                                <span className="text-xs font-ibmplexmonomedium uppercase text-black">Hire in 18 hours</span>
-                            </div>
-                            <h1 className="text-5xl md:text-7xl font-black tracking-tight text-black leading-[0.98] mb-8 font-dmsans">
+                            <h1 className="text-6xl md:text-8xl font-black tracking-tight text-black leading-[0.98] mb-8 font-dmsans">
                                 Find your next <br />
-                                <span className="bg-[#b7ffd6] border-[4px] border-black px-2 inline-block -rotate-1">great engineer.</span>
+                                <span className="text-[#0066ff]">great engineer.</span>
                             </h1>
                             <p className="text-black/80 text-lg md:text-xl max-w-xl leading-relaxed font-dmsans mb-10">
                                 Submit a brief. Get a pre-vetted CV in 18 hours. No agencies, no volume plays, no wasted time.
                             </p>
-                            <a href="#brief">
-                                <button className="bg-black text-white font-black text-base px-8 py-4 uppercase tracking-widest border-[4px] border-black shadow-[6px_6px_0_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[4px_4px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#000] transition-all font-ibmplexmonomedium">
-                                    Submit your brief
-                                </button>
-                            </a>
                         </div>
 
                         <div className="hidden md:flex w-full md:w-[480px] shrink-0 items-center justify-center">
@@ -82,108 +70,96 @@ export default function HireNowPage() {
                 </section>
 
                 {/* How it works */}
-                <SectionDivider bgTop="bg-background" fillBottom="fill-white" />
-                <section className="bg-white py-24 px-6 font-dmsans">
+                <section className="bg-transparent py-24 px-6 font-dmsans">
                     <div className="container mx-auto max-w-[1200px]">
-                        <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-4 tracking-tight">How it works</h2>
-                        <p className="text-black/70 text-lg mb-16 max-w-lg">From brief to first commit — here&apos;s what to expect.</p>
+                        <h2 className="text-5xl md:text-6xl xl:text-7xl font-dmsans font-black text-black mb-4 tracking-tight text-center">How it works</h2>
+                        <p className="text-black/70 text-lg mb-16 max-w-lg mx-auto text-center">From brief to first commit — here&apos;s what to expect.</p>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                             {steps.map((s, idx) => (
-                                <div
+                                <Animate
                                     key={s.num}
-                                    className="border-[4px] border-black bg-[#fef6da] p-8 flex flex-col gap-5 shadow-[6px_6px_0_#000]"
+                                    direction="left"
+                                    delay={idx * 120}
+                                    duration={700}
+                                    distance={36}
+                                    className="w-full h-full"
                                 >
-                                    <span className="text-sm font-ibmplexmonomedium text-black">
-                                        {(idx + 1).toString().padStart(2, "0")}
-                                    </span>
-                                    <div>
-                                        <h3 className="text-lg font-dmsans font-black text-black mb-2">{s.title}</h3>
-                                        <p className="text-black/70 text-sm leading-relaxed">{s.description}</p>
+                                    <div className="border-[4px] border-black bg-[#B6C9E9] p-8 flex flex-col gap-5 shadow-[6px_6px_0_#000] h-full">
+                                        <span className="text-sm font-ibmplexmonomedium text-black">
+                                            {(idx + 1).toString().padStart(2, "0")}
+                                        </span>
+                                        <div>
+                                            <h3 className="text-lg font-dmsans font-black text-black mb-2">{s.title}</h3>
+                                            <p className="text-black/70 text-sm leading-relaxed">{s.description}</p>
+                                        </div>
                                     </div>
-                                </div>
+                                </Animate>
                             ))}
                         </div>
                     </div>
                 </section>
 
                 {/* Stack tags */}
-                <SectionDivider bgTop="bg-white" fillBottom="fill-background" />
-                <section className="bg-background py-24 px-6 font-dmsans">
+                <section className="bg-transparent py-24 px-6 font-dmsans">
                     <div className="container mx-auto max-w-[1200px]">
-                        <div className="flex flex-col lg:flex-row gap-16 items-start">
-                            <div className="lg:w-[340px] shrink-0">
-                                <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-5 tracking-tight leading-tight">
-                                    Popular stacks we cover
-                                </h2>
-                                <p className="text-black/70 text-lg leading-relaxed">
-                                    We have pre-vetted engineers across all major technologies. Don&apos;t see yours? Mention it in your brief.
-                                </p>
-                            </div>
-                            <div className="flex-1 flex flex-wrap gap-3">
-                                {stackOptions.map((stack) => (
-                                    <span key={stack} className="text-sm font-ibmplexmonomedium text-black border-[3px] border-black bg-white px-4 py-2 shadow-[4px_4px_0_#000]">
+                        <h2 className="text-5xl md:text-6xl xl:text-7xl font-dmsans font-black text-black mb-12 tracking-tight text-center">
+                            Popular stacks we cover
+                        </h2>
+
+                        <div className="flex flex-wrap gap-3 justify-center max-w-4xl mx-auto mb-12">
+                            {stackOptions.map((stack, idx) => (
+                                <Animate
+                                    key={stack}
+                                    direction="up"
+                                    delay={idx * 30}
+                                    duration={500}
+                                    distance={15}
+                                >
+                                    <span className="inline-block text-sm font-ibmplexmonomedium text-black border-[3px] border-black bg-[#B6C9E9] px-4 py-2 shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all cursor-default select-none">
                                         {stack}
                                     </span>
-                                ))}
-                            </div>
+                                </Animate>
+                            ))}
                         </div>
+
+                        <p className="text-black/70 text-lg leading-relaxed text-center max-w-xl mx-auto">
+                            We have pre-vetted engineers across all major technologies. Don&apos;t see yours? Mention it in your brief.
+                        </p>
                     </div>
                 </section>
 
-                {/* Brief form */}
-                <SectionDivider bgTop="bg-background" fillBottom="fill-white" />
-                <section id="brief" className="bg-white py-24 px-6 font-dmsans">
-                    <div className="container mx-auto max-w-[1200px]">
-                        <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-4 tracking-tight">Submit your brief</h2>
-                        <p className="text-black/70 text-lg mb-16 max-w-lg">Fill in the details below and we&apos;ll get back to you within a few hours.</p>
+                <Comparisons />
 
-                        <HireBriefForm />
-                    </div>
-                </section>
+                {/* Brief + Calendly */}
+                <section id="brief" className="bg-transparent py-24 px-6 font-dmsans">
+                    {/* Calendly CSS */}
+                    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 
-                {/* Dark CTA */}
-                <SectionDivider bgTop="bg-white" fillBottom="fill-black" />
-                <section className="bg-black text-white py-24 px-6 font-dmsans">
-                    <div className="container mx-auto max-w-[1200px]">
-                        <div className="border-[4px] border-white p-12 md:p-16 flex flex-col md:flex-row items-start justify-between gap-12 shadow-[8px_8px_0_#fff]">
-                            <div className="max-w-xl">
-                                <p className="text-sm font-ibmplexmonomedium text-white uppercase tracking-widest mb-6">No commitment needed</p>
-                                <h2 className="text-4xl md:text-5xl font-dmsans font-black mb-6 leading-[1.1] tracking-tight">
-                                    Not ready to submit a brief yet?
-                                </h2>
-                                <p className="text-white/70 text-lg leading-relaxed mb-10">
-                                    Browse our case studies to see what other companies achieved with Bytedocker — or read how our vetting process works.
-                                </p>
-                                <div className="flex flex-wrap gap-4">
-                                    <Link
-                                        href="/case-studies"
-                                        className="inline-flex items-center bg-white text-black font-black text-base px-7 py-3.5 uppercase tracking-widest border-[4px] border-white shadow-[6px_6px_0_#fff] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[4px_4px_0_#fff] transition-all font-ibmplexmonomedium"
-                                    >
-                                        View case studies
-                                    </Link>
-                                    <Link
-                                        href="/how-we-vet-developers"
-                                        className="inline-flex items-center bg-black text-white font-black text-base px-7 py-3.5 uppercase tracking-widest border-[4px] border-white shadow-[6px_6px_0_#fff] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[4px_4px_0_#fff] transition-all font-ibmplexmonomedium"
-                                    >
-                                        How we vet
-                                    </Link>
-                                </div>
-                            </div>
-                            <div className="w-full md:w-[240px] shrink-0 border-[4px] border-white p-6 flex flex-col gap-4 shadow-[6px_6px_0_#fff]">
-                                <p className="text-xs font-ibmplexmonomedium text-white uppercase tracking-widest">The numbers</p>
-                                <div className="border-t-[4px] border-white pt-4 divide-y-[4px] divide-white">
-                                    {[["18h", "First CV delivered"], ["Top 1%", "Of candidates placed"], ["97%", "Client retention"]].map(([v, l], i) => (
-                                        <div key={i} className="py-3">
-                                            <p className="text-2xl font-dmsans font-black text-white">{v}</p>
-                                            <p className="text-xs text-white/70 mt-0.5">{l}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
+                    <div className="container mx-auto max-w-[1400px]">
+
+                        {/* Section header */}
+                        <div className="text-center mb-20">
+                            <h2 className="text-5xl md:text-6xl xl:text-7xl font-dmsans font-black text-black mb-4 tracking-tight">
+                                Let&apos;s get started
+                            </h2>
+                            <p className="text-black/70 text-lg max-w-xl mx-auto">
+                                Submit a brief for us to match you — or book a quick call to talk through your requirements first.
+                            </p>
                         </div>
+
+                        <HireOptionsTabs />
+
                     </div>
+
+                    {/* Calendly script */}
+                    <Script
+                        src="https://assets.calendly.com/assets/external/widget.js"
+                        strategy="lazyOnload"
+                    />
                 </section>
+
+
 
             </main>
             <Footer />
