@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GlobalBackground from "@/components/GlobalBackground";
 import FastProcessSteps from "@/app/how-we-vet-developers/components/FastProcessSteps";
 import TopVettedDevelopers from "@/app/how-we-vet-developers/components/TopVettedDevelopers";
 import TechInterviewsTimeline from "@/app/how-we-vet-developers/components/TechInterviewsTimeline";
@@ -16,25 +17,19 @@ export const metadata = {
 
 export default function VettingProcessPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-background selection:bg-accent-orange/20 selection:text-foreground">
+        <div className="flex min-h-screen flex-col bg-background selection:bg-blue-100 selection:text-blue-900 relative">
+            <GlobalBackground />
             <Navbar />
-            <main className="grow pt-20">
+            <main className="grow pt-20 relative z-10">
                 <VettingHero />
-
                 <FastProcessSteps />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <div id="top-vetted-developers">
                     <TopVettedDevelopers />
                 </div>
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <TechInterviewsTimeline />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <TooStrict />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <WhyChooseUs />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <Testimonials />
-                <div className="h-0 border-t-[3px] border-[#0a0a0a] bg-background"></div>
                 <VettingCTA />
             </main>
             <Footer />
