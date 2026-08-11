@@ -6,7 +6,7 @@ export default function CaseStudiesCTA() {
 
                     <div className="max-w-xl">
                         <p className="text-sm font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Start your story</p>
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) text-[#f5f0e8] uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-grotesk text-[#f5f0e8] uppercase">
                             Your case study starts with one brief.
                         </h2>
                         <p className="text-[#cccccc] text-lg leading-relaxed mb-10">

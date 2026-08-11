@@ -28,7 +28,7 @@ export default function TooStrict() {
                 <div className="flex flex-col lg:flex-row gap-12 items-start">
 
                     <div className="lg:w-[380px] shrink-0">
-                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-grotesk uppercase">
                             Too strict, too good to be true?
                         </h2>
                         <p className="text-muted-foreground text-lg leading-relaxed mb-6">

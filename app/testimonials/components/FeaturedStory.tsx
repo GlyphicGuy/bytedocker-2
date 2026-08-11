@@ -7,7 +7,7 @@ export default function FeaturedStory() {
                 <div className="border-[3px] border-[#0a0a0a] rounded-none overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-neo bg-[#ffffff]">
                     {/* Quote */}
                     <div className="p-10 md:p-14 flex flex-col justify-between gap-10 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-[#0a0a0a]">
-                        <p className="text-2xl md:text-3xl font-black text-foreground leading-snug font-family:var(--font-grotesk)">
+                        <p className="text-2xl md:text-3xl font-black text-foreground leading-snug font-grotesk">
                             &ldquo;We scaled from 4 engineers to 11 in five months — all through Bytedocker. Every single hire has stayed with us.&rdquo;
                         </p>
                         <div className="flex items-center gap-4">

@@ -82,7 +82,7 @@ export default function FindJobsForm() {
                 className="border-[4px] border-black overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-[8px_8px_0_#000]"
                 onSubmit={handleSubmit}
             >
-                <div className="p-10 md:p-14 border-b-[4px] lg:border-b-0 lg:border-r-[4px] border-black space-y-6 bg-[#fef6da]">
+                <div className="p-10 md:p-14 border-b-[4px] lg:border-b-0 lg:border-r-[4px] border-black space-y-6 bg-[#B6C9E9]">
                     <div>
                         <label className="text-xs font-ibmplexmonomedium text-black uppercase tracking-widest block mb-2">Full name</label>
                         <input

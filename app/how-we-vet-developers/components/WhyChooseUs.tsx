@@ -25,7 +25,7 @@ export default function WhyChooseUs() {
     return (
         <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 max-w-xl tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 max-w-xl tracking-tight leading-tight font-grotesk uppercase">
                     Why companies trust our infrastructure
                 </h2>
 

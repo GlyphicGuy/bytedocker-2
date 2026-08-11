@@ -17,7 +17,7 @@ export default function MeetTheTeam() {
     return (
         <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 tracking-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 tracking-tight font-grotesk uppercase">
                     Meet the team
                 </h2>
 

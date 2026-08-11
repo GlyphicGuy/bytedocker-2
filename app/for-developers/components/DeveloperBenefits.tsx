@@ -50,7 +50,7 @@ export default function DeveloperBenefits() {
         <section className="py-24 bg-background relative border-y-[3px] border-[#0a0a0a]">
             <div className="container mx-auto px-6 max-w-[1400px]">
                 <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-grotesk uppercase">
                         How to get into Bytedocker?
                     </h2>
                 </div>
@@ -71,7 +71,7 @@ export default function DeveloperBenefits() {
                                     {step.icon}
                                 </div>
                                 {/* Huge overlapping number */}
-                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-accent-orange leading-none font-family:var(--font-grotesk) z-10 select-none drop-shadow-sm">
+                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-accent-orange leading-none font-grotesk z-10 select-none drop-shadow-sm">
                                     {step.number}
                                 </div>
                             </div>

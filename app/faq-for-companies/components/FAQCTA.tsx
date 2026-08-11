@@ -5,7 +5,7 @@ export default function FAQCTA() {
                 <div className="border-[3px] border-[#f5f0e8] rounded-none p-10 md:p-12 flex flex-col md:flex-row items-start justify-between gap-10 shadow-neo bg-[#0a0a0a]">
                     <div className="max-w-xl">
                         <p className="text-sm font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Still have questions?</p>
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) text-[#f5f0e8] uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-grotesk text-[#f5f0e8] uppercase">
                             Talk to a person, not a chatbot.
                         </h2>
                         <p className="text-[#cccccc] text-lg leading-relaxed mb-8">

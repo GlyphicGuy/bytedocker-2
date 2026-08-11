@@ -75,7 +75,7 @@ export default function FAQAccordion() {
     return (
         <section className="bg-background py-20 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight font-grotesk uppercase">
                     Your questions, answered
                 </h2>
                 <p className="text-muted-foreground text-lg mb-12 max-w-lg">

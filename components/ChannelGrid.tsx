@@ -15,7 +15,7 @@ export default function ChannelGrid() {
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-24">
                 <div className="flex-1 text-center md:text-left">
                     <span className="text-accent-orange font-bold uppercase tracking-widest text-xs mb-4 block font-ibmplexmonomedium">Our Focus</span>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 max-w-lg font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 max-w-lg font-grotesk uppercase">
                         Built for High-Growth Tech Teams
                     </h2>
                     <p className="text-xl text-muted-foreground mb-12 max-w-xl font-dmsans">

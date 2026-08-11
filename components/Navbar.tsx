@@ -57,7 +57,7 @@ export default function Navbar() {
       >
         <div className="container mx-auto px-6 max-w-[1400px] flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <h2 className="text-xl font-montserrat font-bold tracking-tighter uppercase text-black">
+            <h2 className="text-2xl font-montserrat font-bold tracking-tighter uppercase text-black">
               bytedocker
             </h2>
           </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
               className="h-full py-2"
             >
               <DropdownMenu open={isCompaniesOpen} onOpenChange={setIsCompaniesOpen}>
-                <DropdownMenuTrigger className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
+                <DropdownMenuTrigger className="text-[15px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-dmsans">
                   For Companies
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </DropdownMenuTrigger>
@@ -93,11 +93,6 @@ export default function Navbar() {
                   <Link href="/faq-for-companies" className="w-full block">
                     <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
                       <span className="font-bold text-foreground">FAQ for companies</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <Link href="/case-studies" className="w-full block">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-foreground">Case studies</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/testimonials" className="w-full block">
@@ -130,7 +125,7 @@ export default function Navbar() {
               className="h-full py-2"
             >
               <DropdownMenu open={isServicesOpen} onOpenChange={setIsServicesOpen}>
-                <DropdownMenuTrigger className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-family:var(--font-grotesk)">
+                <DropdownMenuTrigger className="text-[15px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider flex items-center gap-1 focus:outline-none cursor-pointer font-dmsans">
                   Services
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </DropdownMenuTrigger>
@@ -138,7 +133,7 @@ export default function Navbar() {
                   <div className="p-16">
                     <div className="grid grid-cols-[250px_1fr] gap-16">
                       <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-family:var(--font-grotesk) uppercase">Hire by role</h3>
+                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-dmsans uppercase">Hire by role</h3>
                         <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Tailored recruitment for specific positions</p>
                       </div>
                       <div className="grid grid-cols-3 gap-x-12 gap-y-5">
@@ -174,7 +169,7 @@ export default function Navbar() {
 
                     <div className="grid grid-cols-[250px_1fr] gap-16 mt-20">
                       <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-family:var(--font-grotesk) uppercase">Hire by skill</h3>
+                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-dmsans uppercase">Hire by skill</h3>
                         <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Find experts in your stack</p>
                       </div>
                       <div className="grid grid-cols-3 gap-x-12 gap-y-5">
@@ -231,34 +226,29 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-[13px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider font-family:var(--font-grotesk)"
+                className="text-[15px] font-bold text-foreground hover:text-[#0066ff] transition-colors uppercase tracking-wider font-dmsans"
               >
                 {item.name}
               </Link>
             ))}
 
-            <Link href="/our-theory">
-              <button className="relative border-[3px] border-[#0a0a0a] bg-accent-orange text-foreground text-[11px] font-black px-6 py-2.5 rounded-none uppercase tracking-widest transition-all duration-300 shadow-neo-sm hover:shadow-neo-lg active:translate-y-0.5 group hover:bg-accent-orange before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10">
-                <span className="relative z-10 flex items-center gap-2 text-white">
-                  Our Theory
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:rotate-12">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>
-            </Link>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3">
               <Link href="/find-jobs">
-                <button className="border-[3px] border-[#0a0a0a] text-foreground text-[11px] font-black px-6 py-3 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm border-[#0a0a0a]">
+                <button className="border-[3px] border-[#0a0a0a] text-foreground text-[13px] font-black px-6 py-3 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm border-[#0a0a0a]">
                   Find Jobs
                 </button>
               </Link>
               <Link href="/hire">
-                <button className="border-[3px] border-[#0a0a0a] text-foreground text-[11px] font-black px-8 py-3.5 rounded-none uppercase tracking-widest hover:bg-[#0a0a0a] hover:text-[#f5f0e8] hover:shadow-neo transition-all active:translate-y-0.5 shadow-neo-sm">
-                  Hire Now
+                <button className="relative border-[3px] border-[#0a0a0a] bg-accent-orange text-foreground text-[13px] font-black px-8 py-3 rounded-none uppercase tracking-widest transition-all duration-300 shadow-neo-sm hover:shadow-neo-lg active:translate-y-0.5 group hover:bg-accent-orange before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10">
+                  <span className="relative z-10 flex items-center gap-2 text-white">
+                    Hire Now
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:rotate-12">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
                 </button>
               </Link>
             </div>
@@ -285,10 +275,9 @@ export default function Navbar() {
           <div className="space-y-4">
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Main</p>
             <div className="flex flex-col gap-6">
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/for-developers" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">For Developers</Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/about-us" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">About Us</Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/our-theory" className="text-2xl font-bold text-accent-orange font-family:var(--font-grotesk) uppercase flex items-center gap-2">Our Theory <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg></Link>
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/case-studies" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">Case Studies</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/for-developers" className="text-2xl font-bold text-foreground font-dmsans uppercase">For Developers</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/about-us" className="text-2xl font-bold text-foreground font-dmsans uppercase">About Us</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/case-studies" className="text-2xl font-bold text-foreground font-dmsans uppercase">Case Studies</Link>
             </div>
           </div>
 
@@ -360,7 +349,7 @@ export default function Navbar() {
                     setIsMobileServicesOpen(false);
                   }}
                   href="/services"
-                  className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground pt-4 font-family:var(--font-grotesk)"
+                  className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground pt-4 font-dmsans"
                 >
                   View all services
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -369,12 +358,19 @@ export default function Navbar() {
             </div>
 
             <div className="flex flex-col gap-6 pt-6">
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet" className="text-2xl font-bold text-foreground font-family:var(--font-grotesk) uppercase">How we vet</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet" className="text-2xl font-bold text-foreground font-dmsans uppercase">How we vet</Link>
             </div>
           </div>
 
           <div className="mt-auto space-y-4 pt-8">
-            <Link onClick={() => setIsMobileMenuOpen(false)} href="/hire" className="block w-full text-center border-[3px] border-[#0a0a0a] text-foreground hover:bg-[#0a0a0a] hover:text-[#f5f0e8] p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all hover:shadow-neo active:translate-y-0.5 shadow-neo-sm">Hire Now</Link>
+            <Link onClick={() => setIsMobileMenuOpen(false)} href="/hire" className="relative block w-full text-center border-[3px] border-[#0a0a0a] bg-accent-orange text-white hover:bg-accent-orange p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all hover:shadow-neo-lg active:translate-y-0.5 shadow-neo-sm overflow-hidden before:absolute before:inset-0 before:bg-[#0a0a0a] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-10 group">
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                Hire Now
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:rotate-12">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </Link>
             <Link onClick={() => setIsMobileMenuOpen(false)} href="/find-jobs" className="block w-full text-center border-[3px] border-[#0a0a0a] text-foreground p-4 rounded-none font-black uppercase tracking-widest text-sm transition-all active:translate-y-0.5 shadow-neo-sm">Find Jobs</Link>
           </div>
         </div>

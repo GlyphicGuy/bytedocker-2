@@ -6,7 +6,7 @@ export default function VettingCTA() {
 
                     <div className="max-w-xl">
                         <p className="text-sm font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Ready to hire</p>
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-grotesk uppercase">
                             Interview vetted developers waiting for your project.
                         </h2>
                         <p className="text-[#cccccc] text-lg leading-relaxed mb-8">

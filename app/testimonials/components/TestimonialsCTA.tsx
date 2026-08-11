@@ -5,7 +5,7 @@ export default function TestimonialsCTA() {
                 <div className="border-[3px] border-[#f5f0e8] rounded-none p-12 md:p-16 flex flex-col md:flex-row items-start justify-between gap-12 shadow-neo bg-[#0a0a0a]">
                     <div className="max-w-xl">
                         <p className="text-sm font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Join them</p>
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-grotesk uppercase">
                             Ready to write your own success story?
                         </h2>
                         <p className="text-[#cccccc] text-lg leading-relaxed mb-10">

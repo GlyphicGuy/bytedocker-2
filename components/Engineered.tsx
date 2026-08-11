@@ -15,7 +15,7 @@ export default function Engineered() {
 
             <div className="container relative z-10 mx-auto px-6 text-center">
                 <span className="text-accent-orange font-bold uppercase tracking-widest text-xs mb-4 block font-ibmplexmonomedium">Our Advantage</span>
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-8 font-grotesk uppercase">
                     Why Startups Choose Bytedocker
                 </h2>
                 <p className="text-xl text-muted-foreground mb-20 max-w-xl mx-auto font-dmsans">
@@ -41,7 +41,7 @@ export default function Engineered() {
                         <div className="flex items-center gap-4 w-full px-12 py-8 justify-center">
                             <div className="w-12 h-12 rounded-none bg-accent-orange border-[2px] border-[#0a0a0a] flex items-center justify-center text-foreground font-black uppercase text-xs">JS</div>
                             <div className="text-center">
-                                <p className="text-base font-family:var(--font-grotesk) font-black uppercase text-foreground">Founder & CTO</p>
+                                <p className="text-base font-grotesk font-black uppercase text-foreground">Founder & CTO</p>
                                 <p className="text-sm text-accent-orange font-black uppercase text-xs tracking-tight">Series A FinTech Startup</p>
                             </div>
                         </div>

@@ -30,7 +30,7 @@ export default function DeveloperFAQ() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-16">
                     <div className="md:col-span-4">
                         <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-muted-foreground mb-4 block">Knowledge Base</span>
-                        <h2 className="text-4xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl font-black text-foreground font-grotesk uppercase">
                             Frequently <br /> Asked Questions
                         </h2>
                     </div>

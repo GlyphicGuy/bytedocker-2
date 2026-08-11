@@ -6,11 +6,11 @@ import Animate from "@/components/ui/Animate";
 const plans = [
     {
         id: "01",
-        badge: "Flexible",
-        model: "Hourly",
-        tagline: "Pay only for what you use.",
+        badge: "Most Popular",
+        model: "Development Pods",
+        tagline: "A complete engineering team ready to build.",
         description:
-            "Spin up elite engineers on-demand. Perfect for audits, sprint boosts, or exploratory builds where scope is still evolving.",
+            "Get a dedecated team assembled around your product, technology stack and roadmap. The pod works as an extension of your organisation.",
         cta: "Start Hourly",
         accent: "#064ce2",
         perks: [
@@ -21,7 +21,7 @@ const plans = [
                         <polyline points="12 6 12 12 16 14" />
                     </svg>
                 ),
-                label: "Billed to the minute"
+                label: "Dedicated engineering team"
             },
             {
                 icon: (
@@ -29,31 +29,31 @@ const plans = [
                         <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                     </svg>
                 ),
-                label: "Cancel any time"
+                label: "Pre-vetted talent"
             },
             {
                 icon: (
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>
                 ),
-                label: "Live in under 4 hrs"
+                label: "Your management"
             },
         ],
         highlights: [
-            "No minimum commitment",
-            "Dedicated Slack channel",
-            "Daily standups included",
-            "Code review on demand",
+            "Tech lead + specialized engineers",
+            "One consolidated engagement with Bytedocker",
+            "Flexible team scaling",
+            "We provide the team, you run the engineering",
         ],
     },
     {
         id: "02",
-        badge: "Most Popular",
+        badge: "Flexible",
         model: "Contract",
-        tagline: "Fixed scope. Predictable cost.",
+        tagline: "Pay only for what you use.",
         description:
-            "Structured engagements for defined projects. We scope, staff, and deliver — with milestone-based billing and full accountability.",
+            "Spin up elite engineers on-demand. Perfect for audits, sprint boosts or exploratory builds where scope is still evolving.",
         cta: "Start Contract",
         accent: "#0a0a0a",
         featured: true,
@@ -68,7 +68,7 @@ const plans = [
                         <polyline points="10 9 9 9 8 9" />
                     </svg>
                 ),
-                label: "Milestone billing"
+                label: "Built to the hour."
             },
             {
                 icon: (
@@ -87,14 +87,14 @@ const plans = [
                         <line x1="6" y1="20" x2="6" y2="14" />
                     </svg>
                 ),
-                label: "Weekly progress reports"
+                label: "Live in under 18H"
             },
         ],
         highlights: [
             "Custom SLA agreement",
-            "Dedicated project manager",
+            "Trial period available",
             "Full source code handoff",
-            "30-day warranty included",
+            "Direct team integration",
         ],
     },
     {
@@ -103,7 +103,7 @@ const plans = [
         model: "Full-Time",
         tagline: "Your team, our vetting.",
         description:
-            "Embed a top-tier engineer into your team permanently. They work your hours, use your tools, and are fully aligned to your roadmap.",
+            "Embed dedicated, pre-vetted engineers into your existing team long-term engagement. They work you hours, use your tool and operate as an extension of your organisation.",
         cta: "Hire Full-Time",
         accent: "#064ce2",
         perks: [
@@ -115,7 +115,7 @@ const plans = [
                         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                     </svg>
                 ),
-                label: "Global talent network"
+                label: "Dedicated engineers"
             },
             {
                 icon: (
@@ -124,7 +124,7 @@ const plans = [
                         <polyline points="12 6 12 12 16 14" />
                     </svg>
                 ),
-                label: "Timezone matched"
+                label: "Team integration"
             },
             {
                 icon: (
@@ -132,14 +132,14 @@ const plans = [
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>
                 ),
-                label: "Top 1% vetted"
+                label: "Long-term engagement"
             },
         ],
         highlights: [
-            "Direct team integration",
-            "Trial period available",
-            "Replacement guarantee",
-            "Culture-fit screening",
+            "Full-time dedicated engineers",
+            "Matched to your tech stack",
+            "Work within your processes",
+            "Direct communication with your team",
         ],
     },
 ];
@@ -153,7 +153,7 @@ const globalPerks = [
             </svg>
         ),
         title: "Global Network",
-        desc: "Engineers across 40+ countries, pre-vetted and ready to ship.",
+        desc: "Engineers across 8+ countries, pre-vetted and ready to ship.",
     },
     {
         icon: (
@@ -181,7 +181,7 @@ const globalPerks = [
             </svg>
         ),
         title: "Top 1% Talent",
-        desc: "Grueling 5-stage vetting. Only the best make it into our active pool.",
+        desc: "Grueling 7-stage vetting. Only the best make it into our active pool.",
     },
 ];
 
@@ -207,11 +207,11 @@ export default function Comparisons() {
                 </Animate>
 
                 {/* 3 Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16 md:mb-24">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16 md:mb-24 items-stretch">
                     {plans.map((plan, i) => (
-                        <Animate key={plan.id} direction="up" duration={650} delay={i * 100}>
+                        <Animate key={plan.id} direction="up" duration={650} delay={i * 100} className="h-full">
                             <div
-                                className={`relative flex flex-col group transition-all duration-300 border-[3px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg hover:-translate-y-1 ${plan.featured
+                                className={`relative flex flex-col h-full group transition-all duration-300 border-[3px] border-[#0a0a0a] shadow-neo hover:shadow-neo-lg hover:-translate-y-1 ${plan.featured
                                     ? "bg-[#0a0a0a] text-[#f5f0e8]"
                                     : "bg-background text-foreground hover:bg-[#fafafa]"
                                     }`}
@@ -221,7 +221,7 @@ export default function Comparisons() {
                                     className={`h-[4px] w-full ${plan.featured ? "bg-accent-orange" : "bg-[#0a0a0a]/10 group-hover:bg-accent-orange transition-colors duration-300"}`}
                                 />
 
-                                <div className="flex flex-col h-fit p-8 md:p-10 lg:p-12">
+                                <div className="flex flex-col flex-1 p-8 md:p-10 lg:p-12">
 
                                     {/* Badge + Number */}
                                     <div className="flex items-center justify-between mb-8">

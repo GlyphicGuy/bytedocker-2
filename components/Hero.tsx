@@ -27,7 +27,7 @@ export default function Hero() {
 
           {/* Main Heading */}
           <Animate direction="up" duration={700} delay={100} threshold={0.05}>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground leading-[1.2] md:leading-[1.15] mb-8 max-w-4xl mx-auto text-center font-family:var(--font-grotesk) uppercase">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground leading-[1.2] md:leading-[1.15] mb-8 max-w-4xl mx-auto text-center font-dmsans uppercase" style={{ fontWeight: 950 }}>
               Elite Engineers<br />For High velocity<br /> Companies.
             </h1>
           </Animate>

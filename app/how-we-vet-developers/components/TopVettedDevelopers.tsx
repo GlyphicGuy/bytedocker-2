@@ -15,7 +15,7 @@ export default function TopVettedDevelopers() {
                             <span className="text-foreground">Vetting standard</span>
                         </div>
 
-                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 leading-[1.1] tracking-tight font-grotesk uppercase">
                             When we say &ldquo;top vetted developers&rdquo;, we mean it
                         </h2>
 

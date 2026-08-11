@@ -40,7 +40,7 @@ export default function ProjectShowcase() {
                 <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-20 pb-12 border-b-[3px] border-[#0a0a0a]">
                     <div className="max-w-2xl">
                         <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-accent-orange mb-4 block">Social Proof</span>
-                        <h2 className="text-4xl md:text-6xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-6xl font-black text-foreground font-grotesk uppercase">
                             Projects won by <br /> your fellas lately
                         </h2>
                     </div>

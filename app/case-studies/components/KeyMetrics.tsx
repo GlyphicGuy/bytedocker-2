@@ -12,7 +12,7 @@ export default function KeyMetrics() {
                 <div className="flex flex-col md:flex-row items-start gap-16">
 
                     <div className="md:w-[340px] shrink-0">
-                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-grotesk uppercase">
                             Results that speak for themselves
                         </h2>
                         <p className="text-muted-foreground text-lg leading-relaxed">
@@ -26,7 +26,7 @@ export default function KeyMetrics() {
                                 key={i}
                                 className={`p-10 ${i % 2 === 0 ? "sm:border-r-[3px] border-[#0a0a0a]" : ""} ${i < 2 ? "border-b-[3px] border-[#0a0a0a]" : ""}`}
                             >
-                                <p className="text-4xl md:text-5xl font-black text-accent-orange mb-3 font-family:var(--font-grotesk)">{m.value}</p>
+                                <p className="text-4xl md:text-5xl font-black text-accent-orange mb-3 font-grotesk">{m.value}</p>
                                 <p className="text-sm text-muted-foreground leading-relaxed uppercase font-ibmplexmonomedium">{m.label}</p>
                             </div>
                         ))}

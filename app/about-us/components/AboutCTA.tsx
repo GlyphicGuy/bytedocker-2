@@ -7,7 +7,7 @@ export default function AboutCTA() {
                 <div className="border-[3px] border-[#f5f0e8] rounded-none p-12 md:p-16 flex flex-col md:flex-row items-start justify-between gap-12 shadow-neo bg-[#0a0a0a]">
                     <div className="max-w-xl">
                         <p className="text-xs font-ibmplexmonomedium text-accent-orange uppercase tracking-widest mb-6 font-black">Work with us</p>
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-family:var(--font-grotesk) text-[#f5f0e8] uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 leading-[1.1] tracking-tight font-grotesk text-[#f5f0e8] uppercase">
                             Hire the engineers we spent years finding.
                         </h2>
                         <p className="text-[#cccccc] text-lg leading-relaxed mb-10">

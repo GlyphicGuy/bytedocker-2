@@ -24,7 +24,7 @@ export default function ClientTestimonials() {
         <section className="bg-background py-24 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight max-w-md font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight max-w-md font-grotesk uppercase">
                         From the clients themselves
                     </h2>
                     <span className="text-sm font-ibmplexmonomedium text-muted-foreground uppercase tracking-widest font-black">4.9 / 5 rating</span>

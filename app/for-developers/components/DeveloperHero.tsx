@@ -78,7 +78,7 @@ export default function DeveloperHero() {
                             <p className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.2em] text-muted-foreground">
                                 {stat.label}
                             </p>
-                            <p className="text-3xl md:text-4xl font-black text-accent-orange font-family:var(--font-grotesk)">
+                            <p className="text-3xl md:text-4xl font-black text-accent-orange font-grotesk">
                                 {stat.val}
                             </p>
                         </div>

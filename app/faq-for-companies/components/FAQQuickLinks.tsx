@@ -11,7 +11,7 @@ export default function FAQQuickLinks() {
             <div className="container mx-auto max-w-[1200px]">
                 <div className="flex flex-col lg:flex-row gap-12 items-start">
                     <div className="lg:w-[340px] shrink-0">
-                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-family:var(--font-grotesk) uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-grotesk uppercase">
                             Topics covered
                         </h2>
                         <p className="text-muted-foreground text-lg leading-relaxed">

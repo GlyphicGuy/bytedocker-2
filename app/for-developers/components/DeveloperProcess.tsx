@@ -64,7 +64,7 @@ export default function DeveloperProcess() {
         <section id="process" className="py-24 bg-background relative border-y-[3px] border-[#0a0a0a]">
             <div className="container mx-auto px-6 max-w-[1400px]">
                 <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-grotesk uppercase">
                         Why earn with us?
                     </h2>
                 </div>

@@ -22,7 +22,7 @@ Recommendation: HIRE IMMEDIATELY
             <div className="container relative z-10 mx-auto px-6 flex flex-col items-center gap-24 md:flex-row">
                 <div className="flex-1 text-center md:text-left">
                     <span className="text-accent-orange font-bold uppercase tracking-widest text-xs mb-6 block font-ibmplexmonomedium">Elite Engineering</span>
-                    <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8 font-family:var(--font-grotesk) uppercase">
+                    <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8 font-grotesk uppercase">
                         The Highest <br /> Technical Bar.
                     </h2>
                     <p className="text-xl text-[#cccccc] mb-12 max-w-xl leading-relaxed font-dmsans">
@@ -66,7 +66,7 @@ Recommendation: HIRE IMMEDIATELY
                         <div className="flex items-center gap-4 mb-6">
                             <div className="w-16 h-16 rounded-none bg-background border-[2px] border-[#0a0a0a] flex items-center justify-center text-3xl font-black">SR</div>
                             <div>
-                                <h4 className="font-black text-lg font-family:var(--font-grotesk) uppercase text-foreground">Senior Full Stack</h4>
+                                <h4 className="font-black text-lg font-grotesk uppercase text-foreground">Senior Full Stack</h4>
                                 <p className="text-muted-foreground text-sm font-bold font-ibmplexmonomedium uppercase tracking-tight">8+ Years Experience</p>
                             </div>
                         </div>

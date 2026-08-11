@@ -22,7 +22,7 @@ export default function DeveloperQuestionsCTA() {
                 <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
                     {/* Content Column */}
                     <div className="lg:w-3/5 space-y-8 text-foreground">
-                        <h2 className="text-4xl md:text-5xl font-black font-family:var(--font-grotesk) leading-tight uppercase">
+                        <h2 className="text-4xl md:text-5xl font-black font-grotesk leading-tight uppercase">
                             Got any questions still? <br />
                             Get precise answers.
                         </h2>

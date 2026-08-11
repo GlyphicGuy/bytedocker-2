@@ -109,7 +109,7 @@ export default function LogoCloud() {
 
                                     {/* Card info at bottom */}
                                     <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-30">
-                                        <p className="text-xl md:text-2xl font-black text-[#f5f0e8] font-family:var(--font-grotesk) uppercase tracking-tight">
+                                        <p className="text-xl md:text-2xl font-black text-[#f5f0e8] font-dmsans uppercase tracking-tight">
                                             {card.name}
                                         </p>
                                         <p className="text-xs text-[#cccccc] font-ibmplexmonomedium uppercase tracking-wider mt-1">
@@ -141,7 +141,7 @@ export default function LogoCloud() {
                     {/* Right: Title + Carousel (~60-65%) */}
                     <div className="flex-1 flex flex-col justify-center min-w-0">
                         <Animate direction="up" duration={700} delay={80}>
-                            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0a0a0a] font-family:var(--font-grotesk) uppercase tracking-tight leading-[1.1] mb-10 md:mb-14">
+                            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0a0a0a] font-dmsans uppercase tracking-tight leading-[1.1] mb-10 md:mb-14">
                                 Engineers<br />previously at
                             </h2>
                         </Animate>

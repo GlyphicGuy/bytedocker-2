@@ -124,7 +124,7 @@ export default function Services() {
                     <span className="text-[10px] md:text-xs font-ibmplexmonomedium uppercase tracking-widest text-accent-orange block font-bold">
                         / 05 Our Capabilities
                     </span>
-                    <h2 className="text-4xl md:text-7xl font-bold text-foreground font-family:var(--font-grotesk) tracking-tight uppercase leading-none max-w-3xl mx-auto">
+                    <h2 className="text-4xl md:text-7xl font-bold text-foreground font-grotesk tracking-tight uppercase leading-none max-w-3xl mx-auto">
                         Our Services
                     </h2>
                     <p className="text-sm md:text-base text-muted-foreground font-dmsans max-w-2xl mx-auto leading-relaxed">
@@ -151,7 +151,7 @@ export default function Services() {
                             </span>
                             <div className="flex-1 lg:flex-none">
                                 <h3
-                                    className="text-base md:text-lg lg:text-xl font-black text-foreground uppercase tracking-tighter font-family:var(--font-grotesk) leading-tight transition-all duration-300"
+                                    className="text-base md:text-lg lg:text-xl font-black text-foreground uppercase tracking-tighter font-grotesk leading-tight transition-all duration-300"
                                     style={
                                         activeIndex !== null && activeIndex !== idx
                                             ? { writingMode: 'vertical-rl', textOrientation: 'mixed' }
@@ -169,11 +169,11 @@ export default function Services() {
                         {/* Expanded Content State */}
                         <div className="service-content relative lg:absolute inset-0 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col opacity-0 bg-gradient-to-br from-[#ffffff] to-[#fff8f0]">
                             <div className="flex justify-between items-start mb-8 md:mb-12 gap-6">
-                                <span className="text-5xl md:text-7xl lg:text-8xl font-black text-accent-orange font-family:var(--font-grotesk) tracking-tighter leading-none flex-shrink-0">
+                                <span className="text-5xl md:text-7xl lg:text-8xl font-black text-accent-orange font-grotesk tracking-tighter leading-none flex-shrink-0">
                                     {service.id.split('-')[1]}
                                 </span>
                                 <div className="flex-1 text-right">
-                                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-foreground uppercase tracking-tighter leading-tight font-family:var(--font-grotesk)">
+                                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-foreground uppercase tracking-tighter leading-tight font-grotesk">
                                         {service.title}
                                     </h3>
                                 </div>

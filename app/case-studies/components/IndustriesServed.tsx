@@ -13,7 +13,7 @@ export default function IndustriesServed() {
     return (
         <section className="bg-background py-24 px-6 font-dmsans">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight font-grotesk uppercase">
                     Industries we&apos;ve served
                 </h2>
                 <p className="text-muted-foreground text-lg mb-16 max-w-lg">

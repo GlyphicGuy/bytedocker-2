@@ -25,7 +25,7 @@ export default function FastProcessSteps() {
     return (
         <section className="py-20 px-6 bg-background font-dmsans border-b-[3px] border-[#0a0a0a]">
             <div className="container mx-auto max-w-[1200px]">
-                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 tracking-tight font-family:var(--font-grotesk) uppercase">
+                <h2 className="text-4xl md:text-5xl font-black text-foreground mb-12 tracking-tight font-grotesk uppercase">
                     Things moving fast at <br /> Bytedocker.
                 </h2>
 

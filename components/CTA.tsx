@@ -6,7 +6,7 @@ import Animate from "@/components/ui/Animate";
 export default function CTA() {
     const openScheduler = () => {
         if (typeof window !== "undefined" && (window as any).Calendly) {
-            (window as any).Calendly.showPopupWidget("https://calendly.com/elbroody3-14/20min");
+            (window as any).Calendly.showPopupWidget("https://calendly.com/prabhuaneeshr/20min");
         }
     };
 
