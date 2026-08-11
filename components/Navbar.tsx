@@ -15,10 +15,9 @@ export default function Navbar() {
   const [isCompaniesOpen, setIsCompaniesOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const lastScrollY = useRef(0);
-  const servicesHoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const companiesHoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const servicesHoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,12 +39,8 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (servicesHoverTimeoutRef.current) {
-        clearTimeout(servicesHoverTimeoutRef.current);
-      }
-      if (companiesHoverTimeoutRef.current) {
-        clearTimeout(companiesHoverTimeoutRef.current);
-      }
+      if (companiesHoverTimeoutRef.current) clearTimeout(companiesHoverTimeoutRef.current);
+      if (servicesHoverTimeoutRef.current) clearTimeout(servicesHoverTimeoutRef.current);
     };
   }, [isMobileMenuOpen]);
 
@@ -118,9 +113,7 @@ export default function Navbar() {
                 setIsServicesOpen(true);
               }}
               onMouseLeave={() => {
-                servicesHoverTimeoutRef.current = setTimeout(() => {
-                  setIsServicesOpen(false);
-                }, 150);
+                servicesHoverTimeoutRef.current = setTimeout(() => setIsServicesOpen(false), 150);
               }}
               className="h-full py-2"
             >
@@ -129,91 +122,30 @@ export default function Navbar() {
                   Services
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-[calc(100vw-80px)] max-w-[1250px] mt-4 p-0 bg-background border-[4px] border-[#0a0a0a] shadow-neo-lg overflow-hidden" align="center" sideOffset={15}>
-                  <div className="p-16">
-                    <div className="grid grid-cols-[250px_1fr] gap-16">
-                      <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-dmsans uppercase">Hire by role</h3>
-                        <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Tailored recruitment for specific positions</p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-x-12 gap-y-5">
-                        {/* Column 1 */}
-                        <div className="flex flex-col gap-4">
-                          {["Full-stack developers", "Front-end developers", "Back-end developers", "Mobile developers", "Game developers", "DevOps"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                        {/* Column 2 */}
-                        <div className="flex flex-col gap-4">
-                          {["Cloud engineers", "AI engineers", "Machine Learning engineers", "Data analysts", "Data engineers", "Data scientists"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                        {/* Column 3 */}
-                        <div className="flex flex-col gap-4">
-                          {["Blockchain developers", "Automation QA engineers"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-[250px_1fr] gap-16 mt-20">
-                      <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-foreground tracking-tight font-dmsans uppercase">Hire by skill</h3>
-                        <p className="text-xs text-muted-foreground uppercase tracking-widest font-ibmplexmonomedium">Find experts in your stack</p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-x-12 gap-y-5">
-                        {/* Column 1 */}
-                        <div className="flex flex-col gap-4">
-                          {["React developers", "Angular developers", "Node.js developers", "JavaScript developers", "Next.js developers", "Vue.js developers", "Three.js developers"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                        {/* Column 2 */}
-                        <div className="flex flex-col gap-4">
-                          {["Python developers", "Unity developers", "Django developers", "Java developers", "Ruby on Rails developers", "PHP developers", "Laravel developers"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                        {/* Column 3 */}
-                        <div className="flex flex-col gap-4">
-                          {[".NET developers", "ASP.NET developers", "iOS developers", "Flutter developers", "React Native developers", "Android developers"].map((item) => (
-                            <Link key={item} href={`/services/${item.toLowerCase().replace(/ /g, "-")}`} className="flex items-center gap-2 group whitespace-nowrap">
-                              <span className="text-muted-foreground text-[13px] font-medium transition-colors group-hover:text-foreground">Hire</span>
-                              <span className="text-foreground text-[14px] font-bold transition-transform group-hover:translate-x-1">{item}</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-20 border-t-[3px] border-[#0a0a0a] pt-10 flex justify-between items-center">
-                      <div className="flex gap-4">
-                        <p className="text-[11px] text-muted-foreground font-ibmplexmonomedium uppercase tracking-widest">( 04 ) Specialized Engineering Services</p>
-                      </div>
-                      <Link href="/services">
-                        <button className="flex items-center gap-3 px-8 py-3.5 bg-[#0a0a0a] text-[#f5f0e8] rounded-none text-[11px] font-black uppercase tracking-widest hover:shadow-neo-lg transition-all hover:shadow-neo shadow-neo active:translate-y-0.5 group border-[4px] border-[#0a0a0a]">
+                <DropdownMenuContent className="w-64 mt-2 p-2 bg-background border-[3px] border-[#0a0a0a] shadow-neo-lg" align="start" sideOffset={12}>
+                  {[
+                    { label: "Full-stack Developers", slug: "full-stack-developers" },
+                    { label: "Front-end Developers", slug: "front-end-developers" },
+                    { label: "Back-end Developers", slug: "back-end-developers" },
+                    { label: "AI Engineers", slug: "ai-engineers" },
+                    { label: "DevOps Engineers", slug: "devops" },
+                    { label: "Mobile Developers", slug: "mobile-developers" },
+                  ].map((s) => (
+                    <Link key={s.slug} href={`/services/${s.slug}`} className="w-full block">
+                      <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                        <span className="font-bold text-foreground text-[13px] transition-transform duration-150 group-hover:translate-x-1 inline-block">{s.label}</span>
+                      </DropdownMenuItem>
+                    </Link>
+                  ))}
+                  <div className="border-t-[2px] border-[#0a0a0a] mt-1 pt-1">
+                    <Link href="/services" className="w-full block">
+                      <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                        <span className="font-black text-[#064ce2] text-[13px] uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all duration-150">
                           View all services
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                        </button>
-                      </Link>
-                    </div>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                        </span>
+                      </DropdownMenuItem>
+                    </Link>
                   </div>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -282,83 +214,10 @@ export default function Navbar() {
           </div>
 
           <div className="space-y-4">
-            <button
-              onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-              className="w-full flex items-center justify-between text-left"
-            >
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Services</p>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`transition-transform duration-300 ${isMobileServicesOpen ? "rotate-180" : ""}`}
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-
-            <div className={`space-y-6 overflow-hidden transition-all duration-500 ease-in-out ${isMobileServicesOpen ? "max-h-[3000px] opacity-100 mt-6" : "max-h-0 opacity-0"}`}>
-              <div className="space-y-6 pl-4 border-l-[3px] border-[#0a0a0a]">
-                <div className="space-y-4">
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-ibmplexmonomedium">Hire by role</p>
-                  <div className="flex flex-col gap-4">
-                    {["Full-stack developers", "Front-end developers", "Back-end developers", "Mobile developers", "Game developers", "DevOps", "Cloud engineers", "AI engineers", "Machine Learning engineers", "Data analysts", "Data engineers", "Data scientists", "Blockchain developers", "Automation QA engineers"].map((item) => (
-                      <Link
-                        key={item}
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          setIsMobileServicesOpen(false);
-                        }}
-                        href={`/services/${item.toLowerCase().replace(/ /g, "-")}`}
-                        className="text-lg font-bold text-foreground"
-                      >
-                        {item}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-4 mt-8">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-400 font-ibmplexmonomedium">Hire by skill</p>
-                  <div className="flex flex-col gap-4">
-                    {["React developers", "Angular developers", "Node.js developers", "JavaScript developers", "Next.js developers", "Vue.js developers", "Three.js developers", "Python developers", "Unity developers", "Django developers", "Java developers", "Ruby on Rails developers", "PHP developers", "Laravel developers", ".NET developers", "ASP.NET developers", "iOS developers", "Flutter developers", "React Native developers", "Android developers"].map((item) => (
-                      <Link
-                        key={item}
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          setIsMobileServicesOpen(false);
-                        }}
-                        href={`/services/${item.toLowerCase().replace(/ /g, "-")}`}
-                        className="text-lg font-bold text-foreground"
-                      >
-                        {item}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    setIsMobileServicesOpen(false);
-                  }}
-                  href="/services"
-                  className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-foreground pt-4 font-dmsans"
-                >
-                  View all services
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-6 pt-6">
-              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet" className="text-2xl font-bold text-foreground font-dmsans uppercase">How we vet</Link>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Services</p>
+            <div className="flex flex-col gap-5">
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/services" className="text-2xl font-bold text-foreground font-dmsans uppercase">All Services</Link>
+              <Link onClick={() => setIsMobileMenuOpen(false)} href="/how-we-vet-developers" className="text-2xl font-bold text-foreground font-dmsans uppercase">How We Vet</Link>
             </div>
           </div>
 
