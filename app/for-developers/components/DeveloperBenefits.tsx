@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Animate from "@/components/ui/Animate";
 
 export default function DeveloperBenefits() {
     const steps = [
@@ -47,18 +48,23 @@ export default function DeveloperBenefits() {
     ];
 
     return (
-        <section className="py-24 bg-background relative border-y-[3px] border-[#0a0a0a]">
+        <section className="py-24 bg-transparent relative">
             <div className="container mx-auto px-6 max-w-[1400px]">
-                <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-grotesk uppercase">
-                        How to get into Bytedocker?
-                    </h2>
-                </div>
+                <Animate direction="up" duration={700} delay={0}>
+                    <div className="mb-16">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground font-dmsans uppercase">
+                            How to get into Bytedocker?
+                        </h2>
+                    </div>
+                </Animate>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-16 border-t-[3px] md:border-t-0 border-[#0a0a0a]">
                     {steps.map((step, idx) => (
-                        <div
+                        <Animate
                             key={idx}
+                            direction="up"
+                            duration={700}
+                            delay={idx * 100}
                             className={`flex flex-col relative py-12 lg:py-0 border-b-[3px] lg:border-b-0 border-[#0a0a0a] ${idx !== 3 ? 'lg:border-r-[3px] lg:border-[#0a0a0a]' : ''
                                 } ${idx === 0 ? 'lg:pr-10' : ''
                                 } ${idx > 0 && idx < 3 ? 'lg:px-10' : ''
@@ -71,7 +77,7 @@ export default function DeveloperBenefits() {
                                     {step.icon}
                                 </div>
                                 {/* Huge overlapping number */}
-                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-accent-orange leading-none font-grotesk z-10 select-none drop-shadow-sm">
+                                <div className="absolute -left-2 -top-4 text-[96px] font-black text-accent-orange leading-none font-dmsans z-10 select-none drop-shadow-sm">
                                     {step.number}
                                 </div>
                             </div>
@@ -88,7 +94,7 @@ export default function DeveloperBenefits() {
                                     step.description
                                 )}
                             </p>
-                        </div>
+                        </Animate>
                     ))}
                 </div>
             </div>

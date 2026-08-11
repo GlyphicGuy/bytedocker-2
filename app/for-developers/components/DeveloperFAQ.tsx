@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Animate from "@/components/ui/Animate";
 
 export default function DeveloperFAQ() {
     const faqs = [
@@ -25,20 +26,25 @@ export default function DeveloperFAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section className="py-24 bg-background border-t-[3px] border-[#0a0a0a]">
+        <section className="py-24 bg-transparent">
             <div className="container mx-auto px-6 max-w-[1400px]">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-16">
-                    <div className="md:col-span-4">
-                        <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-muted-foreground mb-4 block">Knowledge Base</span>
-                        <h2 className="text-4xl font-black text-foreground font-grotesk uppercase">
-                            Frequently <br /> Asked Questions
-                        </h2>
-                    </div>
+                    <Animate direction="up" duration={700} delay={0} className="md:col-span-4">
+                        <div>
+                            <span className="text-[10px] font-ibmplexmonomedium uppercase tracking-[0.3em] text-muted-foreground mb-4 block">Knowledge Base</span>
+                            <h2 className="text-4xl font-black text-foreground font-dmsans uppercase">
+                                Frequently <br /> Asked Questions
+                            </h2>
+                        </div>
+                    </Animate>
 
                     <div className="md:col-span-8 space-y-4">
                         {faqs.map((faq, idx) => (
-                            <div
+                            <Animate
                                 key={idx}
+                                direction="up"
+                                duration={700}
+                                delay={idx * 100}
                                 className={`bg-[#ffffff] rounded-none overflow-hidden transition-all shadow-neo ${openIndex === idx
                                         ? "shadow-neo-lg border-[3px] border-[#0a0a0a] border-l-[6px] border-l-accent-orange"
                                         : "border-[3px] border-[#0a0a0a]"
@@ -46,7 +52,7 @@ export default function DeveloperFAQ() {
                             >
                                 <button
                                     onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                                    className="w-full px-8 py-6 text-left flex justify-between items-center group"
+                                    className="w-full px-8 py-6 text-left flex justify-between items-center group cursor-pointer"
                                 >
                                     <span className="text-lg font-black text-foreground uppercase tracking-tight font-dmsans group-hover:text-accent-orange transition-colors">
                                         {faq.question}
@@ -62,7 +68,7 @@ export default function DeveloperFAQ() {
                                         {faq.answer}
                                     </p>
                                 </div>
-                            </div>
+                            </Animate>
                         ))}
                     </div>
                 </div>

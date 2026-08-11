@@ -21,26 +21,26 @@ export default function LogoCloud() {
     // Spotlight cards data — upload images at 400x500px (4:5 ratio)
     const spotlightCards = [
         {
-            image: "/spotlight/spotlight-1.jpg",  // 400x500px
-            name: "Aditya Sharma",
+            image: "/spotlight/spotlight.jpg",  // 400x500px
+            name: "",
             role: "Senior Full-Stack Engineer",
             previousCompany: "Ex-Google",
         },
         {
-            image: "/spotlight/spotlight-2.jpg",  // 400x500px
-            name: "Priya Desai",
+            image: "/spotlight/spotlight.jpg",  // 400x500px
+            name: "",
             role: "Staff Backend Engineer",
             previousCompany: "Ex-Stripe",
         },
         {
-            image: "/spotlight/spotlight-3.jpg",  // 400x500px
-            name: "Rohan Kapoor",
+            image: "/spotlight/spotlight.jpg",  // 400x500px
+            name: "",
             role: "Lead ML Engineer",
             previousCompany: "Ex-Meta",
         },
         {
-            image: "/spotlight/spotlight-2.jpg",  // 400x500px
-            name: "Rohan Kapoor",
+            image: "/spotlight/spotlight.jpg",  // 400x500px
+            name: "",
             role: "Lead ML Engineer",
             previousCompany: "Ex-Meta",
         },

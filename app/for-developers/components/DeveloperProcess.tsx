@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Animate from "@/components/ui/Animate";
 
 export default function DeveloperProcess() {
     const perks = [
@@ -61,18 +62,23 @@ export default function DeveloperProcess() {
     ];
 
     return (
-        <section id="process" className="py-24 bg-background relative border-y-[3px] border-[#0a0a0a]">
+        <section id="process" className="py-24 bg-transparent relative">
             <div className="container mx-auto px-6 max-w-[1400px]">
-                <div className="mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black text-foreground font-grotesk uppercase">
-                        Why earn with us?
-                    </h2>
-                </div>
+                <Animate direction="up" duration={700} delay={0}>
+                    <div className="mb-16">
+                        <h2 className="text-4xl md:text-5xl font-black text-foreground font-dmsans uppercase">
+                            Why earn with us?
+                        </h2>
+                    </div>
+                </Animate>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
                     {perks.map((perk, index) => (
-                        <div
+                        <Animate
                             key={index}
+                            direction="up"
+                            duration={700}
+                            delay={index * 100}
                             className={`flex flex-col relative ${index % 3 !== 2 ? 'lg:border-r-[3px] lg:border-[#0a0a0a] lg:pr-12' : ''
                                 } ${index < 3 ? 'lg:pb-16 lg:border-b-[3px] lg:border-[#0a0a0a]' : ''
                                 }`}
@@ -88,20 +94,22 @@ export default function DeveloperProcess() {
                             <p className="text-muted-foreground text-[15px] leading-relaxed font-dmsans">
                                 {perk.description}
                             </p>
-                        </div>
+                        </Animate>
                     ))}
                 </div>
 
-                <div className="mt-16">
-                    <Link href="/find-jobs#apply">
-                        <button className="bg-[#0a0a0a] text-[#f5f0e8] font-ibmplexmonomedium uppercase text-sm px-8 py-4 rounded-none border-[4px] border-[#0a0a0a] hover:shadow-neo-lg transition-all flex items-center gap-2 group shadow-neo active:translate-y-0.5">
-                            Apply now
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 group-hover:translate-x-1 transition-transform">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                            </svg>
-                        </button>
-                    </Link>
-                </div>
+                <Animate direction="up" duration={600} delay={400}>
+                    <div className="mt-16">
+                        <Link href="/find-jobs#apply">
+                            <button className="bg-[#0a0a0a] text-[#f5f0e8] font-ibmplexmonomedium uppercase text-sm px-8 py-4 rounded-none border-[4px] border-[#0a0a0a] hover:shadow-neo-lg transition-all flex items-center gap-2 group shadow-neo active:translate-y-0.5">
+                                Apply now
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 group-hover:translate-x-1 transition-transform">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </button>
+                        </Link>
+                    </div>
+                </Animate>
             </div>
         </section>
     );
