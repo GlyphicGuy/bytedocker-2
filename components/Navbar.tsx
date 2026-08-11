@@ -86,23 +86,23 @@ export default function Navbar() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56 mt-2 font-ibmplexmonomedium p-2 bg-background border-[3px] border-[#0a0a0a] shadow-neo-lg">
                   <Link href="/how-we-vet-developers" className="w-full block">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-foreground">How we vet developers</span>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                      <span className="font-bold text-foreground text-[14px] transition-transform duration-150 group-hover:translate-x-1 inline-block">How we vet developers</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/faq-for-companies" className="w-full block">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-foreground">FAQ for companies</span>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                      <span className="font-bold text-foreground text-[14px] transition-transform duration-150 group-hover:translate-x-1 inline-block">FAQ for companies</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/testimonials" className="w-full block">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-foreground">Testimonials</span>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                      <span className="font-bold text-foreground text-[14px] transition-transform duration-150 group-hover:translate-x-1 inline-block">Testimonials</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/about-us" className="w-full block">
-                    <DropdownMenuItem className="cursor-pointer hover:bg-[#e5dfcf] focus:bg-[#e5dfcf] p-3">
-                      <span className="font-bold text-foreground">About us</span>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-transparent focus:bg-transparent p-3 group">
+                      <span className="font-bold text-foreground text-[14px] transition-transform duration-150 group-hover:translate-x-1 inline-block">About us</span>
                     </DropdownMenuItem>
                   </Link>
                 </DropdownMenuContent>

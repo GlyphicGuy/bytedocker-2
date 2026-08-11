@@ -1,3 +1,5 @@
+import Animate from "@/components/ui/Animate";
+
 export default function OurMission() {
     const values = [
         {
@@ -23,27 +25,33 @@ export default function OurMission() {
     ];
 
     return (
-        <section className="bg-background py-24 px-6 font-dmsans">
+        <section className="bg-transparent pt-24 pb-12 px-6">
             <div className="container mx-auto max-w-[1200px]">
-                <div className="flex flex-col lg:flex-row gap-16 items-start mb-20">
+                <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-start">
                     <div className="lg:w-[420px] shrink-0">
-                        <h2 className="text-4xl md:text-5xl font-black text-foreground mb-5 tracking-tight leading-tight font-grotesk uppercase">
-                            Our mission
-                        </h2>
-                        <p className="text-muted-foreground text-lg leading-relaxed">
-                            Connect the most talented, overlooked engineers in the world with companies building category-defining products — without the overhead of a traditional agency.
-                        </p>
+                        <Animate direction="up" duration={700} delay={0}>
+                            <h2 className="text-4xl md:text-5xl font-dmsans font-black text-black mb-4 tracking-tight leading-tight">
+                                Our mission
+                            </h2>
+                        </Animate>
+                        <Animate direction="up" duration={700} delay={100}>
+                            <p className="text-black/70 text-base md:text-lg leading-relaxed">
+                                Connect the most talented, overlooked engineers in the world with companies building category-defining products — without the overhead of a traditional agency.
+                            </p>
+                        </Animate>
                     </div>
 
-                    <div className="flex-1 border-[3px] border-[#0a0a0a] rounded-none overflow-hidden divide-y-[3px] divide-[#0a0a0a] bg-[#ffffff] shadow-neo">
-                        {values.map((v) => (
-                            <div key={v.num} className="p-8 flex gap-8 items-start border-l-[4px] border-l-accent-orange">
-                                <span className="text-sm font-ibmplexmonomedium text-accent-orange pt-0.5 shrink-0 w-8 font-black uppercase">{v.num}</span>
-                                <div>
-                                    <h3 className="text-lg font-dmsans font-black text-foreground mb-2 uppercase">{v.title}</h3>
-                                    <p className="text-muted-foreground text-sm leading-relaxed">{v.description}</p>
+                    <div className="flex-1 border-t-[4px] border-black divide-y-[4px] divide-black w-full">
+                        {values.map((v, idx) => (
+                            <Animate key={v.num} direction="up" delay={idx * 80} duration={700}>
+                                <div className="py-6 flex gap-6 items-start">
+                                    <span className="text-base font-ibmplexmonomedium text-[#0066ff] pt-0.5 shrink-0 w-8 font-black">{v.num}</span>
+                                    <div>
+                                        <h3 className="text-xl md:text-2xl font-dmsans font-black text-black mb-2">{v.title}</h3>
+                                        <p className="text-black/80 text-base md:text-lg leading-relaxed">{v.description}</p>
+                                    </div>
                                 </div>
-                            </div>
+                            </Animate>
                         ))}
                     </div>
                 </div>
